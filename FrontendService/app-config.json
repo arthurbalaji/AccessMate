@@ -1,0 +1,15 @@
+{
+	"command": "node ./server/index.js",
+	"build_path": "D:\\AccessMate\\FrontendService\\build",
+	"stack": "node18",
+	"env_variables": {
+		"NODE_ENV": "production"
+	},
+	"memory": 512,
+	"scripts": {
+		"preserve": "cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/",
+		"postserve": "node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client",
+		"predeploy": "cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/",
+		"postdeploy": "node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client"
+	}
+}

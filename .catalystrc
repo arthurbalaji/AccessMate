@@ -1,0 +1,30 @@
+{
+  "defaults": {
+    "project": 1,
+    "env": 1
+  },
+  "actives": {
+    "project": 1,
+    "env": 1
+  },
+  "projects": [
+    {
+      "idx": 1,
+      "id": "23407000000014778",
+      "name": "AccessMate",
+      "domain": {
+        "id": "50034491410",
+        "name": "accessmate-60052043382.development"
+      },
+      "timezone": "Asia/Kolkata",
+      "env": [
+        {
+          "idx": 1,
+          "id": "60052043382",
+          "name": "Development",
+          "type": 3
+        }
+      ]
+    }
+  ]
+}

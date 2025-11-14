@@ -1,0 +1,16 @@
+{
+	"command": "node server.js",
+	"build_path": "D:\\AccessMate\\BackendService\\build",
+	"stack": "node18",
+	"env_variables": {
+		"NODE_ENV": "production",
+		"DEEPSEEK_API_KEY": "sk-7f13ed7b48484ed7950e0f44a1fb1aee"
+	},
+	"memory": 512,
+	"scripts": {
+		"preserve": "node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --no-package-lock --loglevel=error",
+		"postserve": "node ./scripts/filesHelper.js -d ./build",
+		"predeploy": "node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error",
+		"postdeploy": "node ./scripts/filesHelper.js -d ./build"
+	}
+}

@@ -1,0 +1,1073 @@
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import {
+  Box,
+  Typography,
+  Button,
+  Paper,
+  Chip,
+  IconButton,
+  Alert,
+  CircularProgress
+} from '@mui/material';
+import {
+  Mic,
+  MicOff,
+  RestartAlt,
+  VolumeUp,
+  Settings
+} from '@mui/icons-material';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useTextToSpeech } from '../hooks/useTextToSpeech';
+import deepSeekAI from '../services/deepSeekAI';
+
+declare global {
+  interface Window {
+    SpeechRecognition: any;
+    webkitSpeechRecognition: any;
+  }
+}
+
+interface SimpleVoiceControlProps {
+  onVoiceCommand: (command: string) => void;
+  onTextToSpeech?: (text: string) => void;
+  enabled?: boolean;
+  currentView?: string;
+  searchResults?: any[];
+  debug?: boolean;
+}
+
+const SimpleVoiceControl: React.FC<SimpleVoiceControlProps> = ({
+  onVoiceCommand,
+  onTextToSpeech,
+  enabled = true,
+  currentView = 'home',
+  searchResults = [],
+  debug = false
+}) => {
+  const [isListening, setIsListening] = useState(false);
+  const [isSupported, setIsSupported] = useState(false);
+  const [currentCommand, setCurrentCommand] = useState('');
+  const [confidence, setConfidence] = useState(0);
+  const [notification, setNotification] = useState('');
+  
+  const recognitionRef = useRef<any>(null);
+  const lastCommandRef = useRef('');
+  const lastCommandTimeRef = useRef(0);
+  const isActiveRef = useRef(false);
+  
+  // Refs to access latest props from callbacks (prevents stale closure issues)
+  const searchResultsRef = useRef(searchResults);
+  const currentViewRef = useRef(currentView);
+  
+  const speech = useTextToSpeech();
+
+  // Check for speech recognition support
+  useEffect(() => {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    setIsSupported(!!SpeechRecognition);
+  }, []);
+  
+  // Keep refs in sync with props to avoid stale closures
+  useEffect(() => {
+    searchResultsRef.current = searchResults;
+    console.log(`🔄 Updated searchResultsRef: ${searchResults.length} results`);
+  }, [searchResults]);
+  
+  useEffect(() => {
+    currentViewRef.current = currentView;
+    console.log(`🔄 Updated currentViewRef: ${currentView}`);
+  }, [currentView]);
+
+  // Debug searchResults changes
+  useEffect(() => {
+    console.log(`📊 SEARCH RESULTS PROP CHANGED:`, {
+      count: searchResults.length,
+      isEmpty: searchResults.length === 0,
+      results: searchResults.length > 0 ? searchResults.map((r, i) => ({ index: i + 1, title: r.title.substring(0, 30) })) : 'EMPTY ARRAY'
+    });
+  }, [searchResults]);
+
+  // Process ALL voice commands through AI processor - Simplified Universal Handler
+  const processCommand = useCallback(async (command: string, confidence: number) => {
+    const normalizedCommand = command.toLowerCase().trim();
+    
+    // Use refs to get latest values (prevents stale closure issues)
+    const latestSearchResults = searchResultsRef.current;
+    const latestCurrentView = currentViewRef.current;
+    
+    // Skip very short or unclear commands
+    if (normalizedCommand.length < 2 || confidence < 0.3) {
+      console.log(`❌ Skipping unclear command: "${normalizedCommand}" (confidence: ${confidence})`);
+      setNotification('Command unclear - please speak clearly');
+      return;
+    }
+    
+    console.log(`🎤 Voice Command Received:`, {
+      command: normalizedCommand,
+      confidence: Math.round(confidence * 100) + '%',
+      context: {
+        searchResultsCount: latestSearchResults.length,
+        currentView: latestCurrentView,
+        hasResults: latestSearchResults.length > 0
+      }
+    });
+    
+    // Prevent duplicate commands
+    const now = Date.now();
+    if (lastCommandRef.current === normalizedCommand && now - lastCommandTimeRef.current < 2000) {
+      console.log(`🔄 Skipping duplicate command: "${normalizedCommand}"`);
+      return;
+    }
+
+    lastCommandRef.current = normalizedCommand;
+    lastCommandTimeRef.current = now;
+
+    setNotification(`✓ Processing: ${normalizedCommand}`);
+
+    try {
+      // ===== SEND EVERYTHING TO AI PROCESSOR =====
+      console.log(`🤖 Sending to AI Processor...`);
+      
+      const aiResponse = await deepSeekAI.processVoiceCommand(command, {
+        currentView: latestCurrentView,
+        hasSearchResults: latestSearchResults.length > 0,
+        searchResultsCount: latestSearchResults.length,
+        currentUrl: window.location.href
+      });
+
+      console.log(`🎯 AI Response:`, aiResponse);
+
+      // Speak the feedback
+      if (aiResponse.feedback) {
+        speech.speak(aiResponse.feedback);
+        setNotification(`🔄 ${aiResponse.feedback}`);
+      }
+
+      // Handle the action determined by AI
+      switch (aiResponse.action) {
+        case 'select_result':
+          if (aiResponse.parameters?.index !== undefined) {
+            const index = aiResponse.parameters.index;
+            if (index >= 0 && index < latestSearchResults.length) {
+              const result = latestSearchResults[index];
+              console.log(`✅ Opening result ${index + 1}:`, result.title);
+              
+              const command = `open_result:${index}:${result.link}`;
+              onVoiceCommand(command);
+              
+              setTimeout(() => {
+                setNotification(`✅ Opened "${result.title}" in web viewer`);
+                restartListening();
+              }, 2000);
+            }
+          }
+          break;
+
+        case 'search':
+          if (aiResponse.parameters?.query) {
+            console.log(`🔍 Searching for:`, aiResponse.parameters.query);
+            onVoiceCommand(`search ${aiResponse.parameters.query}`);
+            
+            setTimeout(() => {
+              restartListening();
+            }, 2000);
+          }
+          break;
+
+        case 'navigate_home':
+          console.log(`🏠 Going back to home`);
+          onVoiceCommand('back_to_home');
+          
+          setTimeout(() => {
+            setNotification('✅ Back to home');
+            restartListening();
+          }, 1500);
+          break;
+
+        case 'navigate_url':
+          if (aiResponse.parameters?.url) {
+            console.log(`🌐 Navigating to URL:`, aiResponse.parameters.url);
+            onVoiceCommand(`navigate ${aiResponse.parameters.url}`);
+            
+            setTimeout(() => {
+              restartListening();
+            }, 2000);
+          }
+          break;
+
+        case 'read_results':
+          if (latestSearchResults.length > 0) {
+            const resultsText = latestSearchResults.slice(0, 3).map((result, index) => 
+              `Result ${index + 1}: ${result.title}`
+            ).join('. ');
+            speech.speak(`Found ${latestSearchResults.length} results. ${resultsText}. Say a number to open a result.`);
+            setNotification(`📖 Reading first ${Math.min(3, latestSearchResults.length)} results`);
+            
+            setTimeout(() => {
+              restartListening();
+            }, 4000);
+          }
+          break;
+
+        case 'next_results':
+          console.log(`➡️ Loading more results`);
+          onVoiceCommand('next_results');
+          
+          setTimeout(() => {
+            restartListening();
+          }, 1500);
+          break;
+
+        case 'scroll':
+          if (aiResponse.parameters?.direction) {
+            console.log(`📜 Scrolling:`, aiResponse.parameters.direction);
+            onVoiceCommand(`scroll_${aiResponse.parameters.direction}`);
+            
+            setTimeout(() => {
+              restartListening();
+            }, 1000);
+          }
+          break;
+
+        case 'read_page':
+          console.log(`� Reading page content`);
+          onVoiceCommand('read_page');
+          
+          setTimeout(() => {
+            restartListening();
+          }, 2000);
+          break;
+
+        case 'adjust_font':
+          if (aiResponse.parameters?.direction) {
+            console.log(`🔤 Adjusting font:`, aiResponse.parameters.direction);
+            onVoiceCommand(`font_${aiResponse.parameters.direction}`);
+            
+            setTimeout(() => {
+              restartListening();
+            }, 1000);
+          }
+          break;
+
+        case 'change_theme':
+          if (aiResponse.parameters?.mode) {
+            console.log(`🎨 Changing theme:`, aiResponse.parameters.mode);
+            onVoiceCommand(`theme_${aiResponse.parameters.mode}`);
+            
+            setTimeout(() => {
+              restartListening();
+            }, 1000);
+          }
+          break;
+
+        case 'help':
+          let helpText = '';
+          if (latestCurrentView === 'search' && latestSearchResults.length > 0) {
+            helpText = `You can say: Select 1 to ${latestSearchResults.length}, Read results, Back to home, or Next for more results.`;
+          } else {
+            helpText = 'You can say: Search for something, Navigate to a website, Help, or Settings.';
+          }
+          speech.speak(helpText);
+          setNotification('📋 Help spoken');
+          
+          setTimeout(() => {
+            restartListening();
+          }, 5000);
+          break;
+
+        case 'settings':
+          console.log(`⚙️ Opening settings`);
+          onVoiceCommand('open_settings');
+          
+          setTimeout(() => {
+            restartListening();
+          }, 1500);
+          break;
+
+        case 'clarify':
+        case 'unknown':
+          // AI couldn't understand - already provided feedback via speech
+          setTimeout(() => {
+            setNotification('🎤 Listening...');
+            restartListening();
+          }, 3000);
+          break;
+
+        case 'error':
+          console.error(`❌ AI processing error:`, aiResponse.parameters);
+          setNotification(`❌ ${aiResponse.parameters?.message || 'Error processing command'}`);
+          
+          setTimeout(() => {
+            setNotification('🎤 Listening...');
+            restartListening();
+          }, 3000);
+          break;
+
+        default:
+          // For any other action, pass to parent
+          console.log(`📤 Passing to parent app:`, aiResponse.action);
+          onVoiceCommand(normalizedCommand);
+          
+          setTimeout(() => {
+            restartListening();
+          }, 2000);
+      }
+
+    } catch (error) {
+      console.error(`❌ Error processing command:`, error);
+      speech.speak('Sorry, I encountered an error processing that command');
+      setNotification('❌ Processing error');
+      
+      setTimeout(() => {
+        setNotification('🎤 Listening...');
+        restartListening();
+      }, 3000);
+    }
+  }, [searchResults, currentView, onVoiceCommand, speech, restartListening]);
+
+  // Initialize recognition
+  const initializeRecognition = useCallback(() => {
+    if (!isSupported) return null;
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const recognition = new SpeechRecognition();
+
+    recognition.continuous = true; // Keep listening continuously
+    recognition.interimResults = true;
+    recognition.lang = 'en-US';
+    recognition.maxAlternatives = 1;
+    
+    // Set longer timeout for better continuous listening
+    if ('speechTimeout' in recognition) {
+      recognition.speechTimeout = 10000; // 10 seconds
+    }
+      console.log(`📊 Processing "${normalizedCommand}" with ${searchResults.length} available results`);
+      console.log(`� Current view: ${currentView}, isResultCommand: ${isResultCommand}`);
+      console.log(`�📋 Available results:`, searchResults.map((r, i) => `${i+1}. ${r.title.substring(0, 20)}...`));
+      
+      // Be aggressive about detecting result selection when we have results
+      const hasNumber = /\b\d+\b/.test(normalizedCommand);
+      const hasActionWord = /(select|open|click|choose|go|visit|navigate|result|first|second|third|fourth|fifth)/i.test(normalizedCommand);
+      const hasOrdinalWord = /(first|1st|second|2nd|third|3rd|fourth|4th|fifth|5th)/i.test(normalizedCommand);
+      const justNumber = /^\s*(\d+)\s*$/.test(normalizedCommand);
+      
+      if (hasNumber || hasActionWord || hasOrdinalWord || justNumber) {
+        console.log(`🎯 RESULT SELECTION DETECTED - Number: ${hasNumber}, Action: ${hasActionWord}, Ordinal: ${hasOrdinalWord}, JustNumber: ${justNumber}`);
+        
+        let selectedIndex = -1;
+
+      // Pattern 1: Direct number detection with multiple strategies
+      console.log(`🔍 Testing number patterns on: "${normalizedCommand}"`);
+      
+      // Try simple number first
+      const simpleNumberMatch = normalizedCommand.match(/^\s*(\d+)\s*$/);
+      if (simpleNumberMatch) {
+        selectedIndex = parseInt(simpleNumberMatch[1]) - 1;
+        console.log(`✅ Simple number pattern matched: "${simpleNumberMatch[1]}" -> index ${selectedIndex}`);
+      }
+      
+      // Try number anywhere in command
+      if (selectedIndex === -1) {
+        const directNumberMatch = normalizedCommand.match(/\b(\d+)\b/);
+        if (directNumberMatch) {
+          selectedIndex = parseInt(directNumberMatch[1]) - 1;
+          console.log(`✅ Direct number pattern matched: "${directNumberMatch[1]}" -> index ${selectedIndex}`);
+        }
+      }
+
+      // Pattern 2: Action + number with enhanced matching
+      if (selectedIndex === -1) {
+        const actionPatterns = [
+          /(?:select|open|click|choose|go\s*to|visit|navigate\s*to|result|number)\s*(\d+)/i,
+          /(\d+)(?:st|nd|rd|th)?\s*(?:result|option|link)/i,
+          /(?:show|display|load)\s*(?:result\s*)?(\d+)/i
+        ];
+        
+        for (let i = 0; i < actionPatterns.length; i++) {
+          const match = normalizedCommand.match(actionPatterns[i]);
+          if (match) {
+            selectedIndex = parseInt(match[1]) - 1;
+            console.log(`✅ Action pattern ${i+1} matched: "${match[0]}" -> index ${selectedIndex}`);
+            break;
+          }
+        }
+      }
+
+      // Pattern 3: Navigation patterns that actually mean result selection
+      if (selectedIndex === -1) {
+        const navigationPatterns = [
+          /(?:navigate\s+to|go\s+to|visit)\s*(?:result\s*)?(\d+)/i,
+          /(?:navigate\s+to|go\s+to|visit)\s*(?:number\s*)?(\d+)/i,
+          /(?:navigate\s+to|go\s+to|visit)\s*(?:the\s+)?(?:first|second|third|fourth|fifth|1st|2nd|3rd|4th|5th)/i
+        ];
+        
+        for (const pattern of navigationPatterns) {
+          const match = normalizedCommand.match(pattern);
+          if (match) {
+            if (match[1]) {
+              selectedIndex = parseInt(match[1]) - 1;
+              console.log(`🌐 Navigation-to-result pattern matched: "${match[0]}" -> index ${selectedIndex}`);
+              break;
+            }
+          }
+        }
+      }
+
+      // Pattern 4: Ordinal words
+      if (selectedIndex === -1) {
+        const ordinalMap: { [key: string]: number } = {
+          'first': 0, '1st': 0, 'one': 0,
+          'second': 1, '2nd': 1, 'two': 1,
+          'third': 2, '3rd': 2, 'three': 2,
+          'fourth': 3, '4th': 3, 'four': 3,
+          'fifth': 4, '5th': 4, 'five': 4,
+          'sixth': 5, '6th': 5, 'six': 5,
+          'seventh': 6, '7th': 6, 'seven': 6,
+          'eighth': 7, '8th': 7, 'eight': 7,
+          'ninth': 8, '9th': 8, 'nine': 9,
+          'tenth': 9, '10th': 9, 'ten': 9
+        };
+
+        for (const [word, index] of Object.entries(ordinalMap)) {
+          if (normalizedCommand.includes(word)) {
+            selectedIndex = index;
+            console.log(`📝 Ordinal word detected: "${word}" -> ${selectedIndex + 1}`);
+            break;
+          }
+        }
+      }
+
+      // Execute selection if valid index found
+      console.log(`🎯 Final selectedIndex: ${selectedIndex}`);
+      
+      if (selectedIndex >= 0) {
+        console.log(`✅ VALID INDEX: Attempting to select result ${selectedIndex + 1} of ${latestSearchResults.length}`);
+        
+        if (selectedIndex < latestSearchResults.length) {
+          const result = latestSearchResults[selectedIndex];
+          console.log(`🌐 OPENING RESULT:`, {
+            index: selectedIndex + 1,
+            title: result.title,
+            link: result.link
+          });
+          
+          // Provide immediate feedback
+          speech.speak(`Opening result ${selectedIndex + 1}: ${result.title}`);
+          setNotification(`🚀 Opening: ${result.title.substring(0, 40)}...`);
+          
+          // Navigate within the app using WebViewer
+          const command = `open_result:${selectedIndex}:${result.link}`;
+          console.log(`📤 SENDING COMMAND TO APP:`, {
+            command: command,
+            index: selectedIndex,
+            url: result.link,
+            resultTitle: result.title
+          });
+          console.log(`📤 Raw command string: "${command}"`);
+          
+          // Send the command to the parent app
+          onVoiceCommand(command);
+          
+          // Update notification and restart voice recognition
+          setTimeout(() => {
+            setNotification(`✅ Opened "${result.title}" in web viewer - Voice ready`);
+            console.log(`🔄 Restarting voice recognition after successful navigation`);
+            restartListening();
+          }, 2000);
+          
+          commandProcessed = true;
+        } else {
+          console.log(`❌ INVALID INDEX: ${selectedIndex + 1} is out of range (1-${latestSearchResults.length})`);
+          const message = `Please say a number between 1 and ${latestSearchResults.length}`;
+          speech.speak(message);
+          setNotification(`❌ Invalid: Use numbers 1-${latestSearchResults.length}`);
+          commandProcessed = true;
+        }
+      } else {
+        console.log(`❌ NO INDEX FOUND: Could not extract number from "${normalizedCommand}"`);
+        console.log(`💡 Try saying: "1", "select 1", "open result 1", or "first"`);
+      }
+
+      // Back/Home commands
+      if (!commandProcessed && normalizedCommand.match(/(?:back|home|return|main|exit|close)/i)) {
+        console.log(`🏠 Back command detected`);
+        speech.speak('Going back to home');
+        onVoiceCommand('back_to_home');
+        setNotification('✅ Returning to home page');
+        commandProcessed = true;
+        
+        // Restart voice recognition after navigation
+        setTimeout(() => {
+          restartListening();
+        }, 1500);
+      }
+
+      // Read results commands
+      if (!commandProcessed && normalizedCommand.match(/(?:read|list|show|tell me|what are|describe).*(?:results|search)/i)) {
+        console.log(`📖 Read results command detected`);
+        const resultsText = latestSearchResults.slice(0, 3).map((result, index) => 
+          `Result ${index + 1}: ${result.title}`
+        ).join('. ');
+        speech.speak(`Found ${latestSearchResults.length} results. ${resultsText}. Say a number to open a result.`);
+        setNotification(`📖 Read ${Math.min(3, latestSearchResults.length)} results`);
+        commandProcessed = true;
+        
+        // Restart voice recognition after reading
+        setTimeout(() => {
+          restartListening();
+        }, 3000);
+      }
+
+      // Next/More results
+      if (!commandProcessed && normalizedCommand.match(/(?:next|more|continue|show more)/i)) {
+        console.log(`➡️ Next results command detected`);
+        speech.speak('Loading more results');
+        onVoiceCommand('next_results');
+        setNotification('➡️ Loading more results');
+        commandProcessed = true;
+        
+        // Restart voice recognition after loading more
+        setTimeout(() => {
+          restartListening();
+        }, 1500);
+      }
+      } else {
+        // If not recognized as result selection but we detected it as a result command
+        if (isResultCommand) {
+          console.log(`❌ Result command detected but no valid selection found: "${normalizedCommand}"`);
+          speech.speak(`I couldn't understand which result to select. Please say a number between 1 and ${latestSearchResults.length}.`);
+          setNotification(`❓ Say 1-${latestSearchResults.length} to select a result`);
+          commandProcessed = true;
+          
+          setTimeout(() => {
+            restartListening();
+          }, 2000);
+        } else {
+          console.log(`❓ Command not recognized as result selection: "${normalizedCommand}"`);
+        }
+      }
+    }
+
+    // Help command
+    if (!commandProcessed && normalizedCommand.match(/(?:help|what can|commands|instructions)/i)) {
+      let helpText = '';
+      if (currentView === 'search' && searchResults.length > 0) {
+        helpText = `You can say: Select 1 to ${searchResults.length}, Read results, Back to home, or Next for more results.`;
+      } else {
+        helpText = 'You can say: Search for something, Help, or Navigate to a website.';
+      }
+      speech.speak(helpText);
+      setNotification('📋 Help information spoken');
+      commandProcessed = true;
+      
+      // Restart voice recognition after help
+      setTimeout(() => {
+        restartListening();
+      }, 4000);
+    }
+
+    // Check if this is a navigation command that might contain numbers (but not for search results)
+    if (!commandProcessed && currentView !== 'search') {
+      const navigationMatch = normalizedCommand.match(/(?:navigate\s+to|go\s+to|visit|open)\s+(.+)/i);
+      if (navigationMatch) {
+        const target = navigationMatch[1].trim();
+        console.log(`🌐 Navigation command detected: target = "${target}"`);
+        speech.speak(`Navigating to ${target}`);
+        onVoiceCommand(normalizedCommand);
+        setNotification(`🌐 Navigating to: ${target}`);
+        commandProcessed = true;
+        
+        setTimeout(() => {
+          restartListening();
+        }, 2000);
+      }
+    }
+
+    // If no specific command was processed, handle carefully
+    if (!commandProcessed) {
+      console.log(`📤 Unprocessed command: "${normalizedCommand}"`);
+      
+      // Don't send result-related commands as searches when we have results
+      const seemsLikeResultCommand = /(select|open|click|choose|navigate|result|first|second|third|1st|2nd|3rd|\d+)/i.test(normalizedCommand);
+      
+      if (searchResults.length > 0 && seemsLikeResultCommand) {
+        console.log(`⚠️ Have search results (${searchResults.length}) - not sending result-like command as search`);
+        speech.speak(`I didn't understand that result selection. Please say a number between 1 and ${searchResults.length}, or say "back" to return home.`);
+        setNotification(`❓ Say 1-${searchResults.length}, "read results", or "back"`);
+        
+        setTimeout(() => {
+          restartListening();
+        }, 3000);
+        return;
+      }
+      
+      // In search mode, don't send unrecognized commands as searches
+      if (currentView === 'search' && searchResults.length > 0) {
+        console.log(`⚠️ In search mode - not sending unrecognized command as search`);
+        speech.speak(`I didn't understand that. Please say a number between 1 and ${searchResults.length}, or say "back" to return home.`);
+        setNotification(`❓ Say 1-${searchResults.length}, "read results", or "back"`);
+        
+        setTimeout(() => {
+          restartListening();
+        }, 3000);
+        return;
+      }
+      
+      // Check if this might be a search command
+      if (normalizedCommand.includes('search') || normalizedCommand.includes('find')) {
+        const query = normalizedCommand.replace(/^(search|find)\s+(?:for\s+)?/i, '').trim();
+        if (query && query.length > 2) {
+          console.log(`🔍 Search command detected: query = "${query}"`);
+          speech.speak(`Searching for ${query}`);
+          onVoiceCommand(normalizedCommand);
+          setNotification(`🔍 Searching for: ${query}`);
+          
+          setTimeout(() => {
+            restartListening();
+          }, 3000);
+          return;
+        }
+      }
+      
+      // For other commands (not in search mode), pass to parent
+      console.log(`📤 Sending to parent app: "${normalizedCommand}"`);
+      onVoiceCommand(normalizedCommand);
+      setNotification(`🔄 Processing: ${normalizedCommand}`);
+      
+      // Restart for general commands
+      setTimeout(() => {
+        restartListening();
+      }, 2000);
+    }
+
+    // Clear notification after a delay
+    setTimeout(() => {
+      setNotification('🎤 Listening for commands...');
+    }, 3000);
+
+  }, [currentView, searchResults, onVoiceCommand, onTextToSpeech, speech]);
+
+  // Initialize recognition
+  const initializeRecognition = useCallback(() => {
+    if (!isSupported) return null;
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const recognition = new SpeechRecognition();
+
+    recognition.continuous = true; // Keep listening continuously
+    recognition.interimResults = true;
+    recognition.lang = 'en-US';
+    recognition.maxAlternatives = 1;
+    
+    // Set longer timeout for better continuous listening
+    if ('speechTimeout' in recognition) {
+      recognition.speechTimeout = 10000; // 10 seconds
+    }
+
+    recognition.onstart = () => {
+      console.log('🎤 Voice recognition started');
+      setIsListening(true);
+      setNotification('Listening... Speak now');
+      isActiveRef.current = true;
+    };
+
+    recognition.onresult = (event: any) => {
+      let finalTranscript = '';
+      let interimTranscript = '';
+
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const transcript = event.results[i][0].transcript;
+        const confidence = event.results[i][0].confidence;
+
+        if (event.results[i].isFinal) {
+          finalTranscript = transcript.trim();
+          console.log(`🎯 FINAL RESULT: "${finalTranscript}" (confidence: ${confidence})`);
+          
+          // Only process final results to avoid word-by-word processing
+          if (finalTranscript.length > 0) {
+            setCurrentCommand('');
+            console.log(`🔄 Stopping recognition to process final command: "${finalTranscript}"`);
+            
+            // Stop recognition to prevent interruption during processing
+            if (recognitionRef.current) {
+              recognitionRef.current.stop();
+            }
+            
+            // Process the complete command
+            setTimeout(() => {
+              processCommand(finalTranscript, confidence);
+            }, 100);
+          }
+        } else {
+          // Show interim results but don't process them
+          interimTranscript = transcript.trim();
+          setCurrentCommand(interimTranscript);
+          setConfidence(confidence || 0);
+          console.log(`📝 Interim: "${interimTranscript}"`);
+        }
+      }
+    };
+
+    recognition.onerror = (event: any) => {
+      console.error('🚫 Speech recognition error:', event.error);
+      setIsListening(false);
+      isActiveRef.current = false;
+      
+      // Handle different error types appropriately
+      if (event.error === 'no-speech') {
+        setNotification('No speech detected - continuing to listen...');
+        // Restart immediately for no-speech (this is normal)
+        setTimeout(() => {
+          if (enabled) startListening();
+        }, 500);
+      } else if (event.error === 'audio-capture') {
+        setNotification('Microphone access issue - please check permissions');
+        // Don't auto-restart for audio issues
+      } else if (event.error === 'not-allowed') {
+        setNotification('Microphone permission denied - please allow access');
+        // Don't auto-restart for permission issues
+      } else if (event.error === 'aborted') {
+        setNotification('Recognition was stopped');
+        // Don't auto-restart if manually aborted
+      } else {
+        setNotification(`Error: ${event.error} - restarting...`);
+        // Restart for other errors after a delay
+        setTimeout(() => {
+          if (enabled) startListening();
+        }, 1000);
+      }
+    };
+
+    recognition.onend = () => {
+      console.log('🔄 Voice recognition ended - maintaining continuous listening...');
+      setIsListening(false);
+      setCurrentCommand('');
+      isActiveRef.current = false;
+      
+      // Restart immediately to maintain always-on functionality
+      if (enabled && recognitionRef.current === recognition) {
+        const restartDelay = 50; // Minimal delay
+        setTimeout(() => {
+          if (enabled && !isActiveRef.current && recognitionRef.current === recognition) {
+            console.log('🔄 Restarting for continuous listening...');
+            try {
+              // Create fresh recognition instance to avoid conflicts
+              recognitionRef.current = initializeRecognition();
+              if (recognitionRef.current) {
+                recognitionRef.current.start();
+              }
+            } catch (error) {
+              console.error('Restart error:', error);
+              // Fallback restart after longer delay
+              setTimeout(() => {
+                if (enabled) startListening();
+              }, 1000);
+            }
+          }
+        }, restartDelay);
+      }
+    };
+
+    return recognition;
+  }, [isSupported, enabled, processCommand]);
+
+  // Start listening
+  const startListening = useCallback(() => {
+    if (!isSupported) {
+      setNotification('Speech recognition not supported');
+      return;
+    }
+
+    if (isActiveRef.current || isListening) {
+      console.log('🚫 Already listening, ignoring start request');
+      return;
+    }
+
+    try {
+      // Clean up any existing recognition
+      if (recognitionRef.current) {
+        recognitionRef.current.abort();
+        recognitionRef.current = null;
+      }
+
+      console.log('🎯 Starting new recognition session...');
+      recognitionRef.current = initializeRecognition();
+      if (recognitionRef.current) {
+        recognitionRef.current.start();
+        setNotification('Starting voice recognition...');
+      }
+    } catch (error) {
+      console.error('Error starting recognition:', error);
+      setNotification('Failed to start voice recognition. Try again.');
+      isActiveRef.current = false;
+      setIsListening(false);
+    }
+  }, [isSupported, isListening, initializeRecognition]);
+
+  // Stop listening
+  const stopListening = useCallback(() => {
+    if (recognitionRef.current) {
+      recognitionRef.current.abort();
+      recognitionRef.current = null;
+    }
+    setIsListening(false);
+    setCurrentCommand('');
+    setNotification('Voice recognition stopped');
+    isActiveRef.current = false;
+  }, []);
+
+  // Enhanced restart with better reliability
+  const restartListening = useCallback(() => {
+    console.log('🔄 Restarting voice recognition for next command...');
+    
+    // Stop current recognition cleanly
+    if (recognitionRef.current) {
+      try {
+        recognitionRef.current.abort();
+      } catch (e) {
+        console.log('Note: Recognition already stopped');
+      }
+      recognitionRef.current = null;
+    }
+    
+    // Reset state
+    setIsListening(false);
+    setCurrentCommand('');
+    isActiveRef.current = false;
+    
+    // Start fresh recognition after a brief pause
+    setTimeout(() => {
+      if (enabled) {
+        console.log('🎤 Starting fresh voice recognition...');
+        startListening();
+      }
+    }, 800);
+  }, [enabled, startListening]);
+
+  // Auto-start effect for production - start once and maintain continuous listening
+  useEffect(() => {
+    let mounted = true;
+    
+    if (enabled && isSupported && mounted) {
+      // Start after a brief delay to ensure component is fully mounted
+      const startTimer = setTimeout(() => {
+        if (mounted) {
+          console.log('🚀 Initial voice recognition startup...');
+          startListening();
+        }
+      }, 1000);
+
+      return () => {
+        mounted = false;
+        clearTimeout(startTimer);
+        stopListening();
+      };
+    }
+
+    return () => {
+      mounted = false;
+    };
+  }, [enabled, isSupported]); // Re-run when enabled/supported changes
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      if (recognitionRef.current) {
+        recognitionRef.current.abort();
+      }
+    };
+  }, []);
+
+  if (!isSupported) {
+    return (
+      <Alert severity="warning" sx={{ position: 'fixed', bottom: 20, right: 20, zIndex: 1000 }}>
+        Speech recognition not supported. Please use Chrome, Firefox, or Edge.
+      </Alert>
+    );
+  }
+
+  return (
+    <Box sx={{ 
+      position: 'fixed', 
+      bottom: 20, 
+      right: 20, 
+      zIndex: 1000,
+      '& .pulse': {
+        animation: 'pulse 1.5s ease-in-out infinite',
+      },
+      '@keyframes pulse': {
+        '0%': { opacity: 1 },
+        '50%': { opacity: 0.5 },
+        '100%': { opacity: 1 },
+      }
+    }}>
+      <motion.div
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3 }}
+      >
+        <Paper
+          elevation={8}
+          sx={{
+            p: 2,
+            backgroundColor: isListening ? 'primary.main' : 'background.paper',
+            color: isListening ? 'primary.contrastText' : 'text.primary',
+            borderRadius: 2,
+            minWidth: 300,
+            maxWidth: 400
+          }}
+        >
+          {/* Header */}
+          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
+            <Typography variant="h6" sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              {isListening ? (
+                <Mic className="pulse" sx={{ color: 'success.main' }} />
+              ) : (
+                <MicOff sx={{ color: 'error.main' }} />
+              )}
+              Voice Control
+            </Typography>
+            <Box sx={{ display: 'flex', gap: 1 }}>
+              {!isListening && (
+                <Button
+                  size="small"
+                  onClick={startListening}
+                  variant="contained"
+                  color="primary"
+                  startIcon={<Mic />}
+                  sx={{ fontSize: '0.75rem' }}
+                >
+                  Start
+                </Button>
+              )}
+              {isListening && (
+                <Button
+                  size="small"
+                  onClick={stopListening}
+                  variant="outlined"
+                  color="inherit"
+                  startIcon={<MicOff />}
+                  sx={{ fontSize: '0.75rem' }}
+                >
+                  Stop
+                </Button>
+              )}
+              <IconButton
+                size="small"
+                onClick={restartListening}
+                color="inherit"
+                title="Restart voice recognition"
+              >
+                <RestartAlt />
+              </IconButton>
+            </Box>
+          </Box>
+
+          {/* Current Command */}
+          <AnimatePresence>
+            {currentCommand && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+              >
+                <Box sx={{ mb: 1, p: 1, backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: 1 }}>
+                  <Typography variant="body2">
+                    🎤 "{currentCommand}"
+                  </Typography>
+                  <Typography variant="caption">
+                    Confidence: {Math.round(confidence * 100)}%
+                  </Typography>
+                </Box>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Status with better visual feedback */}
+          <Box sx={{ mb: 1 }}>
+            <Typography variant="body2" sx={{ fontSize: '0.85rem', mb: 0.5 }}>
+              {notification || (isListening ? '🎤 Listening for commands...' : '❌ Voice recognition stopped')}
+            </Typography>
+            {isListening && (
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                <Typography variant="caption" sx={{ color: 'success.main' }}>
+                  ● LIVE
+                </Typography>
+                <Typography variant="caption" sx={{ opacity: 0.7 }}>
+                  Always listening - speak naturally
+                </Typography>
+              </Box>
+            )}
+          </Box>
+
+          {/* Enhanced Commands Help */}
+          <Box sx={{ mt: 1, fontSize: '0.75rem', opacity: 0.8 }}>
+            {currentView === 'search' && searchResults.length > 0 ? (
+              <>
+                <Typography variant="caption" display="block" sx={{ fontWeight: 'bold', mb: 0.5 }}>
+                  Available Commands:
+                </Typography>
+                <Typography variant="caption" display="block">
+                  • "1", "2", "3"... - Open result in web viewer
+                </Typography>
+                <Typography variant="caption" display="block">
+                  • "Read results" - Hear search results
+                </Typography>
+                <Typography variant="caption" display="block">
+                  • "Back" or "Home" - Return to main page
+                </Typography>
+                <Typography variant="caption" display="block">
+                  • "Next" - Load more results
+                </Typography>
+              </>
+            ) : (
+              <>
+                <Typography variant="caption" display="block" sx={{ fontWeight: 'bold', mb: 0.5 }}>
+                  Voice Commands:
+                </Typography>
+                <Typography variant="caption" display="block">
+                  • "Search for [topic]" - Web search
+                </Typography>
+                <Typography variant="caption" display="block">
+                  • "Navigate to [website]" - Visit site
+                </Typography>
+                <Typography variant="caption" display="block">
+                  • "Help" - Get command list
+                </Typography>
+              </>
+            )}
+            <Typography variant="caption" display="block" sx={{ mt: 0.5, fontStyle: 'italic' }}>
+              🎤 Always listening - no need to press buttons
+            </Typography>
+            
+            {debug && (
+              <Box sx={{ mt: 1, p: 1, backgroundColor: 'rgba(0,0,0,0.1)', borderRadius: 1 }}>
+                <Typography variant="caption" display="block" sx={{ fontWeight: 'bold' }}>
+                  DEBUG INFO:
+                </Typography>
+                <Typography variant="caption" display="block">
+                  View: {currentView} | Results: {searchResults.length}
+                </Typography>
+                <Typography variant="caption" display="block">
+                  Last Command: {lastCommandRef.current || 'None'}
+                </Typography>
+                <Typography variant="caption" display="block">
+                  Recognition Active: {isActiveRef.current ? 'Yes' : 'No'}
+                </Typography>
+              </Box>
+            )}
+          </Box>
+
+          {/* Loading indicator */}
+          {isListening && (
+            <Box sx={{ display: 'flex', justifyContent: 'center', mt: 1 }}>
+              <CircularProgress size={16} color="inherit" />
+            </Box>
+          )}
+        </Paper>
+      </motion.div>
+    </Box>
+  );
+};
+
+export default SimpleVoiceControl;

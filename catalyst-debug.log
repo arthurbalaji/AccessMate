@@ -1,0 +1,1549 @@
+[debug] [2025-10-10T00:12:46.041Z] : 
+[debug] [2025-10-10T00:12:46.046Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T00:12:46.046Z] : Command:      C:\Program Files\nodejs\node.exe C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\bin\catalyst.js serve
+[debug] [2025-10-10T00:12:46.047Z] : CLI Version:  1.21.0
+[debug] [2025-10-10T00:12:46.047Z] : Platform:     win32
+[debug] [2025-10-10T00:12:46.047Z] : Node Version: v22.19.0
+[debug] [2025-10-10T00:12:46.048Z] : Time:         Fri Oct 10 2025 05:42:46 GMT+0530 (India Standard Time)
+[debug] [2025-10-10T00:12:46.048Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T00:12:46.048Z] : 
+[debug] [2025-10-10T00:12:46.615Z] : > authorizing via signed-in user option
+[debug] [2025-10-10T00:12:46.617Z] : > command requires scopes: ["ZohoCatalyst.projects.ALL","ZohoCatalyst.apigateway.apis.READ","ZohoCatalyst.apigateway.READ","ZohoCatalyst.segments.ALL","ZohoCatalyst.cache.READ","ZohoCatalyst.cache.CREATE","ZohoCatalyst.cache.DELETE","ZohoCatalyst.projects.ALL","ZohoCatalyst.cron.ALL","ZohoCatalyst.zcql.CREATE","ZohoCatalyst.projects.users.READ","ZohoCatalyst.projects.users.CREATE","ZohoCatalyst.projects.users.DELETE","ZohoCatalyst.projects.users.UPDATE","ZohoCatalyst.authentication.CREATE","ZohoCatalyst.email.CREATE","ZohoCatalyst.tables.ALL","ZohoCatalyst.tables.rows.ALL","ZohoCatalyst.tables.columns.ALL","ZohoCatalyst.tables.bulk.CREATE","ZohoCatalyst.tables.bulk.READ","ZohoCatalyst.folders.ALL","ZohoCatalyst.files.CREATE","ZohoCatalyst.files.READ","ZohoCatalyst.files.DELETE","ZohoCatalyst.functions.ALL","ZohoCatalyst.functions.EXECUTE","ZohoCatalyst.eventlistners.ALL","ZohoCatalyst.eventlisteners.produce","ZohoCatalyst.security.rules.Read","ZohoCatalyst.security.rules.Update","ZohoCatalyst.notifications.mobile","ZohoCatalyst.notifications.web","ZohoCatalyst.search.READ","ZohoCatalyst.mlkit.READ","QuickML.deployment.READ","ZohoCatalyst.pdfshot.execute","ZohoCatalyst.circuits.execution.DELETE","ZohoCatalyst.circuits.execution.READ","ZohoCatalyst.circuits.execute","ZohoCatalyst.appsail.Read","ZohoCatalyst.jobpool.READ","ZohoCatalyst.job.ALL","ZohoCatalyst.nosql.READ","ZohoCatalyst.nosql.rows.ALL"]
+[debug] [2025-10-10T00:12:46.638Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778 
+
+[debug] [2025-10-10T00:12:47.163Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 00:12:46 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T00:12:47.169Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/environment 
+
+[debug] [2025-10-10T00:12:47.245Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 00:12:46 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T00:12:48.021Z] : http port : '3000' is not available. Hence port '3001' will be used instead.
+[debug] [2025-10-10T00:12:48.053Z] : http port : '3000' is not available. Hence port '3002' will be used instead.
+[debug] [2025-10-10T00:12:48.074Z] : http port : '4600' is not available. Hence port '4601' will be used instead.
+[debug] [2025-10-10T00:12:48.076Z] : No basic functions to add
+[info] [2025-10-10T00:12:48.079Z] : 
+[info] [2025-10-10T00:12:48.080Z] : Executing AppSail [PRESERVE] [AppSail] script in D:\AccessMate\BackendService
+[debug] [2025-10-10T00:12:48.080Z] : Executing command > cd server && npm install --production && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/
+[info] [2025-10-10T00:12:48.080Z] : > cd server && npm install --production && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/
+[info] [2025-10-10T00:13:14.282Z] : 
+[info] [2025-10-10T00:13:14.283Z] : Executing AppSail [PRESERVE] [AppSail1] script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T00:13:14.284Z] : Executing command > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[info] [2025-10-10T00:13:14.284Z] : > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[info] [2025-10-10T00:20:14.113Z] : 
+[info] [2025-10-10T00:20:14.114Z] :  >>>>>>>>>>>>>> AppSail <<<<<<<<<<<<<< 
+[info] [2025-10-10T00:20:14.116Z] : i AppSail : http://localhost:3002
+[info] [2025-10-10T00:20:14.117Z] : i AppSail1: http://localhost:3001
+[info] [2025-10-10T00:20:14.118Z] : 
+[info] [2025-10-10T00:20:15.085Z] : 
+[info] [2025-10-10T00:20:15.087Z] : Executing AppSail [POSTSERVE] [AppSail] script in D:\AccessMate\BackendService
+[debug] [2025-10-10T00:20:15.088Z] : Executing command > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T00:20:15.088Z] : > node ./scripts/filesHelper.js -d ./build
+[error] [2025-10-10T00:20:15.357Z] : uncaughtException: Unable to start the AppSail
+CatalystError: Unable to start the AppSail
+    at ChildProcess.<anonymous> (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\serve\server\lib\appsail\index.js:190:19)
+    at Object.onceWrapper (node:events:634:26)
+    at ChildProcess.emit (node:events:531:35)
+    at cp.emit (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\node_modules\cross-spawn\lib\enoent.js:34:29)
+    at ChildProcess._handle.onexit (node:internal/child_process:293:12)
+[info] [2025-10-10T00:20:15.367Z] : 
+[error] [2025-10-10T00:20:15.370Z] : × Error: Unable to start the AppSail AppSail server with the below parameters.
+Command    : node server.js
+Build path : D:\AccessMate\BackendService\build
+Runtime    : node18
+[debug] [2025-10-10T00:20:15.370Z] : Error Stack: CatalystError: Unable to start the AppSail
+    at ChildProcess.<anonymous> (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\serve\server\lib\appsail\index.js:190:19)
+    at Object.onceWrapper (node:events:634:26)
+    at ChildProcess.emit (node:events:531:35)
+    at cp.emit (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\node_modules\cross-spawn\lib\enoent.js:34:29)
+    at ChildProcess._handle.onexit (node:internal/child_process:293:12)
+[debug] [2025-10-10T00:20:15.370Z] : Error Status: 500
+[info] [2025-10-10T00:20:15.371Z] : 
+[error] [2025-10-10T00:20:15.372Z] : Please fix the errors if any
+[debug] [2025-10-10T00:22:21.960Z] : 
+[debug] [2025-10-10T00:22:21.964Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T00:22:21.965Z] : Command:      C:\Program Files\nodejs\node.exe C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\bin\catalyst.js serve
+[debug] [2025-10-10T00:22:21.966Z] : CLI Version:  1.21.0
+[debug] [2025-10-10T00:22:21.966Z] : Platform:     win32
+[debug] [2025-10-10T00:22:21.966Z] : Node Version: v22.19.0
+[debug] [2025-10-10T00:22:21.966Z] : Time:         Fri Oct 10 2025 05:52:21 GMT+0530 (India Standard Time)
+[debug] [2025-10-10T00:22:21.966Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T00:22:21.967Z] : 
+[debug] [2025-10-10T00:22:22.763Z] : > authorizing via signed-in user option
+[debug] [2025-10-10T00:22:22.764Z] : > command requires scopes: ["ZohoCatalyst.projects.ALL","ZohoCatalyst.apigateway.apis.READ","ZohoCatalyst.apigateway.READ","ZohoCatalyst.segments.ALL","ZohoCatalyst.cache.READ","ZohoCatalyst.cache.CREATE","ZohoCatalyst.cache.DELETE","ZohoCatalyst.projects.ALL","ZohoCatalyst.cron.ALL","ZohoCatalyst.zcql.CREATE","ZohoCatalyst.projects.users.READ","ZohoCatalyst.projects.users.CREATE","ZohoCatalyst.projects.users.DELETE","ZohoCatalyst.projects.users.UPDATE","ZohoCatalyst.authentication.CREATE","ZohoCatalyst.email.CREATE","ZohoCatalyst.tables.ALL","ZohoCatalyst.tables.rows.ALL","ZohoCatalyst.tables.columns.ALL","ZohoCatalyst.tables.bulk.CREATE","ZohoCatalyst.tables.bulk.READ","ZohoCatalyst.folders.ALL","ZohoCatalyst.files.CREATE","ZohoCatalyst.files.READ","ZohoCatalyst.files.DELETE","ZohoCatalyst.functions.ALL","ZohoCatalyst.functions.EXECUTE","ZohoCatalyst.eventlistners.ALL","ZohoCatalyst.eventlisteners.produce","ZohoCatalyst.security.rules.Read","ZohoCatalyst.security.rules.Update","ZohoCatalyst.notifications.mobile","ZohoCatalyst.notifications.web","ZohoCatalyst.search.READ","ZohoCatalyst.mlkit.READ","QuickML.deployment.READ","ZohoCatalyst.pdfshot.execute","ZohoCatalyst.circuits.execution.DELETE","ZohoCatalyst.circuits.execution.READ","ZohoCatalyst.circuits.execute","ZohoCatalyst.appsail.Read","ZohoCatalyst.jobpool.READ","ZohoCatalyst.job.ALL","ZohoCatalyst.nosql.READ","ZohoCatalyst.nosql.rows.ALL"]
+[debug] [2025-10-10T00:22:22.792Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778 
+
+[debug] [2025-10-10T00:22:23.172Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 00:22:22 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T00:22:23.177Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/environment 
+
+[debug] [2025-10-10T00:22:23.245Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 00:22:22 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T00:22:23.821Z] : http port : '3000' is not available. Hence port '3001' will be used instead.
+[debug] [2025-10-10T00:22:23.851Z] : http port : '3000' is not available. Hence port '3002' will be used instead.
+[debug] [2025-10-10T00:22:23.867Z] : http port : '4600' is not available. Hence port '4601' will be used instead.
+[debug] [2025-10-10T00:22:23.871Z] : No basic functions to add
+[info] [2025-10-10T00:22:23.873Z] : 
+[info] [2025-10-10T00:22:23.874Z] : Executing AppSail [PRESERVE] [AppSail] script in D:\AccessMate\BackendService
+[debug] [2025-10-10T00:22:23.874Z] : Executing command > cd server && npm install && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/
+[info] [2025-10-10T00:22:23.874Z] : > cd server && npm install && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/
+[info] [2025-10-10T00:23:02.905Z] : 
+[info] [2025-10-10T00:23:02.906Z] : Executing AppSail [PRESERVE] [AppSail1] script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T00:23:02.907Z] : Executing command > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[info] [2025-10-10T00:23:02.908Z] : > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[info] [2025-10-10T00:24:12.989Z] : 
+[info] [2025-10-10T00:24:12.991Z] :  >>>>>>>>>>>>>> AppSail <<<<<<<<<<<<<< 
+[info] [2025-10-10T00:24:12.997Z] : i AppSail : http://localhost:3002
+[info] [2025-10-10T00:24:12.998Z] : i AppSail1: http://localhost:3001
+[info] [2025-10-10T00:24:12.999Z] : 
+[info] [2025-10-10T00:24:15.241Z] : 
+[info] [2025-10-10T00:24:15.243Z] : Executing AppSail [POSTSERVE] [AppSail] script in D:\AccessMate\BackendService
+[debug] [2025-10-10T00:24:15.243Z] : Executing command > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T00:24:15.244Z] : > node ./scripts/filesHelper.js -d ./build
+[error] [2025-10-10T00:24:26.429Z] : uncaughtException: Unable to start the AppSail
+CatalystError: Unable to start the AppSail
+    at ChildProcess.<anonymous> (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\serve\server\lib\appsail\index.js:190:19)
+    at Object.onceWrapper (node:events:634:26)
+    at ChildProcess.emit (node:events:531:35)
+    at cp.emit (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\node_modules\cross-spawn\lib\enoent.js:34:29)
+    at ChildProcess._handle.onexit (node:internal/child_process:293:12)
+[info] [2025-10-10T00:24:26.434Z] : 
+[error] [2025-10-10T00:24:26.435Z] : × Error: Unable to start the AppSail AppSail server with the below parameters.
+Command    : node server.js
+Build path : D:\AccessMate\BackendService\build
+Runtime    : node18
+[debug] [2025-10-10T00:24:26.436Z] : Error Stack: CatalystError: Unable to start the AppSail
+    at ChildProcess.<anonymous> (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\serve\server\lib\appsail\index.js:190:19)
+    at Object.onceWrapper (node:events:634:26)
+    at ChildProcess.emit (node:events:531:35)
+    at cp.emit (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\node_modules\cross-spawn\lib\enoent.js:34:29)
+    at ChildProcess._handle.onexit (node:internal/child_process:293:12)
+[debug] [2025-10-10T00:24:26.436Z] : Error Status: 500
+[info] [2025-10-10T00:24:26.437Z] : 
+[error] [2025-10-10T00:24:26.440Z] : Please fix the errors if any
+[debug] [2025-10-10T00:25:21.600Z] : 
+[debug] [2025-10-10T00:25:21.605Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T00:25:21.606Z] : Command:      C:\Program Files\nodejs\node.exe C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\bin\catalyst.js serve
+[debug] [2025-10-10T00:25:21.606Z] : CLI Version:  1.21.0
+[debug] [2025-10-10T00:25:21.607Z] : Platform:     win32
+[debug] [2025-10-10T00:25:21.607Z] : Node Version: v22.19.0
+[debug] [2025-10-10T00:25:21.607Z] : Time:         Fri Oct 10 2025 05:55:21 GMT+0530 (India Standard Time)
+[debug] [2025-10-10T00:25:21.607Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T00:25:21.607Z] : 
+[debug] [2025-10-10T00:25:22.120Z] : > authorizing via signed-in user option
+[debug] [2025-10-10T00:25:22.121Z] : > command requires scopes: ["ZohoCatalyst.projects.ALL","ZohoCatalyst.apigateway.apis.READ","ZohoCatalyst.apigateway.READ","ZohoCatalyst.segments.ALL","ZohoCatalyst.cache.READ","ZohoCatalyst.cache.CREATE","ZohoCatalyst.cache.DELETE","ZohoCatalyst.projects.ALL","ZohoCatalyst.cron.ALL","ZohoCatalyst.zcql.CREATE","ZohoCatalyst.projects.users.READ","ZohoCatalyst.projects.users.CREATE","ZohoCatalyst.projects.users.DELETE","ZohoCatalyst.projects.users.UPDATE","ZohoCatalyst.authentication.CREATE","ZohoCatalyst.email.CREATE","ZohoCatalyst.tables.ALL","ZohoCatalyst.tables.rows.ALL","ZohoCatalyst.tables.columns.ALL","ZohoCatalyst.tables.bulk.CREATE","ZohoCatalyst.tables.bulk.READ","ZohoCatalyst.folders.ALL","ZohoCatalyst.files.CREATE","ZohoCatalyst.files.READ","ZohoCatalyst.files.DELETE","ZohoCatalyst.functions.ALL","ZohoCatalyst.functions.EXECUTE","ZohoCatalyst.eventlistners.ALL","ZohoCatalyst.eventlisteners.produce","ZohoCatalyst.security.rules.Read","ZohoCatalyst.security.rules.Update","ZohoCatalyst.notifications.mobile","ZohoCatalyst.notifications.web","ZohoCatalyst.search.READ","ZohoCatalyst.mlkit.READ","QuickML.deployment.READ","ZohoCatalyst.pdfshot.execute","ZohoCatalyst.circuits.execution.DELETE","ZohoCatalyst.circuits.execution.READ","ZohoCatalyst.circuits.execute","ZohoCatalyst.appsail.Read","ZohoCatalyst.jobpool.READ","ZohoCatalyst.job.ALL","ZohoCatalyst.nosql.READ","ZohoCatalyst.nosql.rows.ALL"]
+[debug] [2025-10-10T00:25:22.144Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778 
+
+[debug] [2025-10-10T00:25:22.448Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 00:25:21 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T00:25:22.453Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/environment 
+
+[debug] [2025-10-10T00:25:22.521Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 00:25:21 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T00:25:22.899Z] : http port : '3000' is not available. Hence port '3001' will be used instead.
+[debug] [2025-10-10T00:25:22.930Z] : http port : '3000' is not available. Hence port '3002' will be used instead.
+[debug] [2025-10-10T00:25:22.950Z] : http port : '4600' is not available. Hence port '4601' will be used instead.
+[debug] [2025-10-10T00:25:22.953Z] : No basic functions to add
+[info] [2025-10-10T00:25:22.955Z] : 
+[info] [2025-10-10T00:25:22.956Z] : Executing AppSail [PRESERVE] [AppSail] script in D:\AccessMate\BackendService
+[debug] [2025-10-10T00:25:22.956Z] : Executing command > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install
+[info] [2025-10-10T00:25:22.956Z] : > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install
+[info] [2025-10-10T00:25:41.864Z] : 
+[info] [2025-10-10T00:25:41.864Z] : Executing AppSail [PRESERVE] [AppSail1] script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T00:25:41.865Z] : Executing command > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[info] [2025-10-10T00:25:41.865Z] : > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[info] [2025-10-10T00:26:44.254Z] : 
+[info] [2025-10-10T00:26:44.255Z] :  >>>>>>>>>>>>>> AppSail <<<<<<<<<<<<<< 
+[info] [2025-10-10T00:26:44.257Z] : i AppSail : http://localhost:3002
+[info] [2025-10-10T00:26:44.258Z] : i AppSail1: http://localhost:3001
+[info] [2025-10-10T00:26:44.259Z] : 
+[info] [2025-10-10T00:26:45.981Z] : 
+[info] [2025-10-10T00:26:45.982Z] : Executing AppSail [POSTSERVE] [AppSail] script in D:\AccessMate\BackendService
+[debug] [2025-10-10T00:26:45.982Z] : Executing command > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T00:26:45.983Z] : > node ./scripts/filesHelper.js -d ./build
+[error] [2025-10-10T00:26:52.628Z] : uncaughtException: Unable to start the AppSail
+CatalystError: Unable to start the AppSail
+    at ChildProcess.<anonymous> (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\serve\server\lib\appsail\index.js:190:19)
+    at Object.onceWrapper (node:events:634:26)
+    at ChildProcess.emit (node:events:531:35)
+    at cp.emit (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\node_modules\cross-spawn\lib\enoent.js:34:29)
+    at ChildProcess._handle.onexit (node:internal/child_process:293:12)
+[info] [2025-10-10T00:26:52.639Z] : 
+[error] [2025-10-10T00:26:52.640Z] : × Error: Unable to start the AppSail AppSail server with the below parameters.
+Command    : node server.js
+Build path : D:\AccessMate\BackendService\build
+Runtime    : node18
+[debug] [2025-10-10T00:26:52.641Z] : Error Stack: CatalystError: Unable to start the AppSail
+    at ChildProcess.<anonymous> (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\serve\server\lib\appsail\index.js:190:19)
+    at Object.onceWrapper (node:events:634:26)
+    at ChildProcess.emit (node:events:531:35)
+    at cp.emit (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\node_modules\cross-spawn\lib\enoent.js:34:29)
+    at ChildProcess._handle.onexit (node:internal/child_process:293:12)
+[debug] [2025-10-10T00:26:52.641Z] : Error Status: 500
+[info] [2025-10-10T00:26:52.641Z] : 
+[error] [2025-10-10T00:26:52.643Z] : Please fix the errors if any
+[debug] [2025-10-10T00:29:20.934Z] : 
+[debug] [2025-10-10T00:29:20.936Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T00:29:20.937Z] : Command:      C:\Program Files\nodejs\node.exe C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\bin\catalyst.js serve
+[debug] [2025-10-10T00:29:20.938Z] : CLI Version:  1.21.0
+[debug] [2025-10-10T00:29:20.938Z] : Platform:     win32
+[debug] [2025-10-10T00:29:20.939Z] : Node Version: v22.19.0
+[debug] [2025-10-10T00:29:20.939Z] : Time:         Fri Oct 10 2025 05:59:20 GMT+0530 (India Standard Time)
+[debug] [2025-10-10T00:29:20.939Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T00:29:20.939Z] : 
+[debug] [2025-10-10T00:29:21.435Z] : > authorizing via signed-in user option
+[debug] [2025-10-10T00:29:21.435Z] : > command requires scopes: ["ZohoCatalyst.projects.ALL","ZohoCatalyst.apigateway.apis.READ","ZohoCatalyst.apigateway.READ","ZohoCatalyst.segments.ALL","ZohoCatalyst.cache.READ","ZohoCatalyst.cache.CREATE","ZohoCatalyst.cache.DELETE","ZohoCatalyst.projects.ALL","ZohoCatalyst.cron.ALL","ZohoCatalyst.zcql.CREATE","ZohoCatalyst.projects.users.READ","ZohoCatalyst.projects.users.CREATE","ZohoCatalyst.projects.users.DELETE","ZohoCatalyst.projects.users.UPDATE","ZohoCatalyst.authentication.CREATE","ZohoCatalyst.email.CREATE","ZohoCatalyst.tables.ALL","ZohoCatalyst.tables.rows.ALL","ZohoCatalyst.tables.columns.ALL","ZohoCatalyst.tables.bulk.CREATE","ZohoCatalyst.tables.bulk.READ","ZohoCatalyst.folders.ALL","ZohoCatalyst.files.CREATE","ZohoCatalyst.files.READ","ZohoCatalyst.files.DELETE","ZohoCatalyst.functions.ALL","ZohoCatalyst.functions.EXECUTE","ZohoCatalyst.eventlistners.ALL","ZohoCatalyst.eventlisteners.produce","ZohoCatalyst.security.rules.Read","ZohoCatalyst.security.rules.Update","ZohoCatalyst.notifications.mobile","ZohoCatalyst.notifications.web","ZohoCatalyst.search.READ","ZohoCatalyst.mlkit.READ","QuickML.deployment.READ","ZohoCatalyst.pdfshot.execute","ZohoCatalyst.circuits.execution.DELETE","ZohoCatalyst.circuits.execution.READ","ZohoCatalyst.circuits.execute","ZohoCatalyst.appsail.Read","ZohoCatalyst.jobpool.READ","ZohoCatalyst.job.ALL","ZohoCatalyst.nosql.READ","ZohoCatalyst.nosql.rows.ALL"]
+[debug] [2025-10-10T00:29:21.459Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778 
+
+[debug] [2025-10-10T00:29:21.790Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 00:29:20 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T00:29:21.795Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/environment 
+
+[debug] [2025-10-10T00:29:21.863Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 00:29:20 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T00:29:22.418Z] : http port : '3000' is not available. Hence port '3001' will be used instead.
+[debug] [2025-10-10T00:29:22.478Z] : http port : '3000' is not available. Hence port '3002' will be used instead.
+[debug] [2025-10-10T00:29:22.509Z] : http port : '4600' is not available. Hence port '4601' will be used instead.
+[debug] [2025-10-10T00:29:22.511Z] : No basic functions to add
+[info] [2025-10-10T00:29:22.515Z] : 
+[info] [2025-10-10T00:29:22.515Z] : Executing AppSail [PRESERVE] [AppSail] script in D:\AccessMate\BackendService
+[debug] [2025-10-10T00:29:22.516Z] : Executing command > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install
+[info] [2025-10-10T00:29:22.516Z] : > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install
+[info] [2025-10-10T00:29:45.049Z] : 
+[info] [2025-10-10T00:29:45.050Z] : Executing AppSail [PRESERVE] [AppSail1] script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T00:29:45.050Z] : Executing command > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[info] [2025-10-10T00:29:45.051Z] : > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[info] [2025-10-10T00:30:45.145Z] : 
+[info] [2025-10-10T00:30:45.147Z] :  >>>>>>>>>>>>>> AppSail <<<<<<<<<<<<<< 
+[info] [2025-10-10T00:30:45.149Z] : i AppSail : http://localhost:3002
+[info] [2025-10-10T00:30:45.151Z] : i AppSail1: http://localhost:3001
+[info] [2025-10-10T00:30:45.153Z] : 
+[info] [2025-10-10T00:30:46.970Z] : 
+[info] [2025-10-10T00:30:46.970Z] : Executing AppSail [POSTSERVE] [AppSail] script in D:\AccessMate\BackendService
+[debug] [2025-10-10T00:30:46.971Z] : Executing command > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T00:30:46.971Z] : > node ./scripts/filesHelper.js -d ./build
+[error] [2025-10-10T00:30:53.738Z] : uncaughtException: Unable to start the AppSail
+CatalystError: Unable to start the AppSail
+    at ChildProcess.<anonymous> (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\serve\server\lib\appsail\index.js:190:19)
+    at Object.onceWrapper (node:events:634:26)
+    at ChildProcess.emit (node:events:531:35)
+    at cp.emit (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\node_modules\cross-spawn\lib\enoent.js:34:29)
+    at ChildProcess._handle.onexit (node:internal/child_process:293:12)
+[info] [2025-10-10T00:30:53.746Z] : 
+[error] [2025-10-10T00:30:53.747Z] : × Error: Unable to start the AppSail AppSail server with the below parameters.
+Command    : node server.js
+Build path : D:\AccessMate\BackendService\build
+Runtime    : node18
+[debug] [2025-10-10T00:30:53.747Z] : Error Stack: CatalystError: Unable to start the AppSail
+    at ChildProcess.<anonymous> (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\serve\server\lib\appsail\index.js:190:19)
+    at Object.onceWrapper (node:events:634:26)
+    at ChildProcess.emit (node:events:531:35)
+    at cp.emit (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\node_modules\cross-spawn\lib\enoent.js:34:29)
+    at ChildProcess._handle.onexit (node:internal/child_process:293:12)
+[debug] [2025-10-10T00:30:53.748Z] : Error Status: 500
+[info] [2025-10-10T00:30:53.748Z] : 
+[error] [2025-10-10T00:30:53.749Z] : Please fix the errors if any
+[debug] [2025-10-10T00:36:30.899Z] : 
+[debug] [2025-10-10T00:36:30.904Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T00:36:30.904Z] : Command:      C:\Program Files\nodejs\node.exe C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\bin\catalyst.js serve
+[debug] [2025-10-10T00:36:30.905Z] : CLI Version:  1.21.0
+[debug] [2025-10-10T00:36:30.905Z] : Platform:     win32
+[debug] [2025-10-10T00:36:30.905Z] : Node Version: v22.19.0
+[debug] [2025-10-10T00:36:30.906Z] : Time:         Fri Oct 10 2025 06:06:30 GMT+0530 (India Standard Time)
+[debug] [2025-10-10T00:36:30.906Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T00:36:30.906Z] : 
+[debug] [2025-10-10T00:36:31.380Z] : > authorizing via signed-in user option
+[debug] [2025-10-10T00:36:31.381Z] : > command requires scopes: ["ZohoCatalyst.projects.ALL","ZohoCatalyst.apigateway.apis.READ","ZohoCatalyst.apigateway.READ","ZohoCatalyst.segments.ALL","ZohoCatalyst.cache.READ","ZohoCatalyst.cache.CREATE","ZohoCatalyst.cache.DELETE","ZohoCatalyst.projects.ALL","ZohoCatalyst.cron.ALL","ZohoCatalyst.zcql.CREATE","ZohoCatalyst.projects.users.READ","ZohoCatalyst.projects.users.CREATE","ZohoCatalyst.projects.users.DELETE","ZohoCatalyst.projects.users.UPDATE","ZohoCatalyst.authentication.CREATE","ZohoCatalyst.email.CREATE","ZohoCatalyst.tables.ALL","ZohoCatalyst.tables.rows.ALL","ZohoCatalyst.tables.columns.ALL","ZohoCatalyst.tables.bulk.CREATE","ZohoCatalyst.tables.bulk.READ","ZohoCatalyst.folders.ALL","ZohoCatalyst.files.CREATE","ZohoCatalyst.files.READ","ZohoCatalyst.files.DELETE","ZohoCatalyst.functions.ALL","ZohoCatalyst.functions.EXECUTE","ZohoCatalyst.eventlistners.ALL","ZohoCatalyst.eventlisteners.produce","ZohoCatalyst.security.rules.Read","ZohoCatalyst.security.rules.Update","ZohoCatalyst.notifications.mobile","ZohoCatalyst.notifications.web","ZohoCatalyst.search.READ","ZohoCatalyst.mlkit.READ","QuickML.deployment.READ","ZohoCatalyst.pdfshot.execute","ZohoCatalyst.circuits.execution.DELETE","ZohoCatalyst.circuits.execution.READ","ZohoCatalyst.circuits.execute","ZohoCatalyst.appsail.Read","ZohoCatalyst.jobpool.READ","ZohoCatalyst.job.ALL","ZohoCatalyst.nosql.READ","ZohoCatalyst.nosql.rows.ALL"]
+[debug] [2025-10-10T00:36:31.403Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778 
+
+[debug] [2025-10-10T00:37:02.354Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 00:37:01 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T00:37:02.359Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/environment 
+
+[debug] [2025-10-10T00:37:04.073Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 00:37:03 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T00:37:04.461Z] : http port : '3000' is not available. Hence port '3001' will be used instead.
+[debug] [2025-10-10T00:37:04.490Z] : http port : '3000' is not available. Hence port '3002' will be used instead.
+[debug] [2025-10-10T00:37:04.511Z] : http port : '4600' is not available. Hence port '4601' will be used instead.
+[debug] [2025-10-10T00:37:04.513Z] : No basic functions to add
+[info] [2025-10-10T00:37:04.515Z] : 
+[info] [2025-10-10T00:37:04.515Z] : Executing AppSail [PRESERVE] [AppSail] script in D:\AccessMate\BackendService
+[debug] [2025-10-10T00:37:04.516Z] : Executing command > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --no-package-lock --loglevel=error
+[info] [2025-10-10T00:37:04.516Z] : > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --no-package-lock --loglevel=error
+[info] [2025-10-10T00:38:38.678Z] : 
+[info] [2025-10-10T00:38:38.678Z] : Executing AppSail [PRESERVE] [AppSail1] script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T00:38:38.679Z] : Executing command > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[info] [2025-10-10T00:38:38.679Z] : > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[info] [2025-10-10T00:39:31.074Z] : 
+[info] [2025-10-10T00:39:31.075Z] :  >>>>>>>>>>>>>> AppSail <<<<<<<<<<<<<< 
+[info] [2025-10-10T00:39:31.078Z] : i AppSail1: http://localhost:3001
+[info] [2025-10-10T00:39:31.079Z] : i AppSail : http://localhost:3002
+[info] [2025-10-10T00:39:31.080Z] : 
+[info] [2025-10-10T00:45:03.907Z] : Shutting down server
+[info] [2025-10-10T00:45:03.917Z] : 
+[info] [2025-10-10T00:45:03.919Z] : √ Shutdown complete
+[debug] [2025-10-10T00:45:03.919Z] : NO ERRORS REGISTERED
+[debug] [2025-10-10T00:45:03.920Z] : EXEC ENDED with event: serve, message: success
+[debug] [2025-10-10T00:45:03.921Z] : TOTAL DURATION OF COMMAND EXEC : 512560
+[info] [2025-10-10T00:45:03.953Z] : 
+[info] [2025-10-10T00:45:03.953Z] : Executing AppSail [POSTSERVE] [AppSail] script in D:\AccessMate\BackendService
+[debug] [2025-10-10T00:45:03.953Z] : Executing command > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T00:45:03.954Z] : > node ./scripts/filesHelper.js -d ./build
+[error] [2025-10-10T00:45:05.540Z] : uncaughtException: The script exited with code greater than 0 or an error
+CatalystError: The script exited with code greater than 0 or an error
+    at executeCommand (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\execute-script.js:60:15)
+    at executeHook (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\serve\server\lib\appsail\index.js:34:41)
+    at ChildProcess.<anonymous> (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\serve\server\lib\appsail\index.js:177:13)
+    at Object.onceWrapper (node:events:634:26)
+    at ChildProcess.emit (node:events:531:35)
+    at cp.emit (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\node_modules\cross-spawn\lib\enoent.js:34:29)
+    at ChildProcess._handle.onexit (node:internal/child_process:293:12)
+[info] [2025-10-10T00:45:05.547Z] : 
+[error] [2025-10-10T00:45:05.548Z] : × Error: The script AppSail [POSTSERVE] [AppSail] exited with the exit code greater than 0 or with an error.
+[debug] [2025-10-10T00:45:05.548Z] : Error Stack: CatalystError: The script exited with code greater than 0 or an error
+    at executeCommand (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\execute-script.js:60:15)
+    at executeHook (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\serve\server\lib\appsail\index.js:34:41)
+    at ChildProcess.<anonymous> (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\serve\server\lib\appsail\index.js:177:13)
+    at Object.onceWrapper (node:events:634:26)
+    at ChildProcess.emit (node:events:531:35)
+    at cp.emit (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\node_modules\cross-spawn\lib\enoent.js:34:29)
+    at ChildProcess._handle.onexit (node:internal/child_process:293:12)
+[debug] [2025-10-10T00:45:05.549Z] : Original Error: Error: {"status":3221225786,"signal":null,"output":[null,null,null],"pid":21204,"stdout":null,"stderr":null,"error":null}
+    at executeCommand (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\execute-script.js:62:23)
+    at executeHook (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\serve\server\lib\appsail\index.js:34:41)
+    at ChildProcess.<anonymous> (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\serve\server\lib\appsail\index.js:177:13)
+    at Object.onceWrapper (node:events:634:26)
+    at ChildProcess.emit (node:events:531:35)
+    at cp.emit (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\node_modules\cross-spawn\lib\enoent.js:34:29)
+    at ChildProcess._handle.onexit (node:internal/child_process:293:12)
+[debug] [2025-10-10T00:45:05.549Z] : Error Status: 500
+[info] [2025-10-10T00:45:05.549Z] : 
+[error] [2025-10-10T00:45:05.550Z] : Execution Info: 
+{
+  "status": 3221225786,
+  "signal": null,
+  "output": [
+    null,
+    null,
+    null
+  ],
+  "pid": 21204,
+  "stdout": null,
+  "stderr": null,
+  "error": null
+}
+[info] [2025-10-10T00:45:05.551Z] : 
+[error] [2025-10-10T00:45:05.552Z] : REF: https://www.zoho.com/catalyst/help/scripts.html#Run
+[debug] [2025-10-10T00:45:26.313Z] : 
+[debug] [2025-10-10T00:45:26.316Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T00:45:26.316Z] : Command:      C:\Program Files\nodejs\node.exe C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\bin\catalyst.js deploy
+[debug] [2025-10-10T00:45:26.317Z] : CLI Version:  1.21.0
+[debug] [2025-10-10T00:45:26.318Z] : Platform:     win32
+[debug] [2025-10-10T00:45:26.318Z] : Node Version: v22.19.0
+[debug] [2025-10-10T00:45:26.319Z] : Time:         Fri Oct 10 2025 06:15:26 GMT+0530 (India Standard Time)
+[debug] [2025-10-10T00:45:26.319Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T00:45:26.319Z] : 
+[debug] [2025-10-10T00:45:26.852Z] : > authorizing via signed-in user option
+[debug] [2025-10-10T00:45:26.853Z] : > command requires scopes: ["ZohoCatalyst.projects.ALL","ZohoCatalyst.functions.ALL","ZohoCatalyst.webapp.ALL","ZohoCatalyst.appsail.Update"]
+[debug] [2025-10-10T00:45:26.876Z] : > refreshing access token <
+[debug] [2025-10-10T00:45:26.880Z] : >>>> HTTP REQUEST : POST https://accounts.zoho.in/oauth/v2/token 
+<request body omitted>
+
+[debug] [2025-10-10T00:45:27.239Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 00:45:26 GMT","content-type":"application/json;charset=UTF-8","content-length":"2419","connection":"keep-alive","cache-control":"no-store","x-content-type-options":"nosniff","pragma":"no-cache","x-frame-options":"SAMEORIGIN","vary":"accept-encoding","content-language":"en-US","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T00:45:27.257Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778 
+
+[debug] [2025-10-10T00:45:27.499Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 00:45:26 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T00:45:27.503Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/environment 
+
+[debug] [2025-10-10T00:45:27.580Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 00:45:26 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T00:45:27.630Z] : 
+[info] [2025-10-10T00:45:27.631Z] : Executing predeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T00:45:27.631Z] : Executing command > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[info] [2025-10-10T00:45:27.631Z] : > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[debug] [2025-10-10T00:46:09.036Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T00:47:04.142Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 00:47:03 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T00:47:04.148Z] : 
+[info] [2025-10-10T00:47:04.149Z] : Executing postdeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T00:47:04.149Z] : Executing command > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T00:47:04.149Z] : > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T00:47:10.669Z] : 
+[info] [2025-10-10T00:47:10.670Z] : Executing predeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T00:47:10.670Z] : Executing command > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[info] [2025-10-10T00:47:10.670Z] : > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[debug] [2025-10-10T00:48:22.425Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T00:48:36.297Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 00:48:35 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T00:48:36.301Z] : 
+[info] [2025-10-10T00:48:36.302Z] : Executing postdeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T00:48:36.302Z] : Executing command > node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client
+[info] [2025-10-10T00:48:36.303Z] : > node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client
+[info] [2025-10-10T00:48:37.425Z] : 
+[info] [2025-10-10T00:48:37.427Z] : i AppSail(AppSail): URL => https://appsail-50034491410.development.catalystappsail.in
+[info] [2025-10-10T00:48:37.428Z] : √ AppSail(AppSail): deploy successful
+[info] [2025-10-10T00:48:37.429Z] : 
+[info] [2025-10-10T00:48:37.430Z] : i AppSail(AppSail1): URL => https://appsail1-50034491410.development.catalystappsail.in
+[info] [2025-10-10T00:48:37.431Z] : √ AppSail(AppSail1): deploy successful
+[info] [2025-10-10T00:48:37.431Z] : 
+[info] [2025-10-10T00:48:37.432Z] : √ Catalyst deploy complete!
+[debug] [2025-10-10T00:48:37.433Z] : NO ERRORS REGISTERED
+[debug] [2025-10-10T00:48:37.433Z] : EXEC ENDED with event: deploy, message: success
+[debug] [2025-10-10T00:48:37.434Z] : TOTAL DURATION OF COMMAND EXEC : 190603
+[debug] [2025-10-10T00:48:37.862Z] : >>>> HTTP REQUEST : POST https://api.catalyst.zoho.in/baas/v1/cli/logs 
+<request body omitted>
+
+[debug] [2025-10-10T00:50:43.043Z] : <<<< HTTP RESPONSE : 400
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 00:50:42 GMT","content-type":"application/json;charset=ISO-8859-1","content-length":"142","connection":"keep-alive","x-content-type-options":"nosniff","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T00:50:43.046Z] : Response Body : {"status":"failure","data":{"error_code":"MORE_THAN_MAX_LENGTH","message":"Please check if the length of the input is in the correct range"}}
+
+[debug] [2025-10-10T00:50:43.060Z] : Unable to send debug log to server: HTTP Error: 400, Please check if the length of the input is in the correct range
+[debug] [2025-10-10T00:56:00.640Z] : 
+[debug] [2025-10-10T00:56:00.643Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T00:56:00.644Z] : Command:      C:\Program Files\nodejs\node.exe C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\bin\catalyst.js deploy
+[debug] [2025-10-10T00:56:00.644Z] : CLI Version:  1.21.0
+[debug] [2025-10-10T00:56:00.646Z] : Platform:     win32
+[debug] [2025-10-10T00:56:00.646Z] : Node Version: v22.19.0
+[debug] [2025-10-10T00:56:00.646Z] : Time:         Fri Oct 10 2025 06:26:00 GMT+0530 (India Standard Time)
+[debug] [2025-10-10T00:56:00.646Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T00:56:00.647Z] : 
+[debug] [2025-10-10T00:56:01.291Z] : > authorizing via signed-in user option
+[debug] [2025-10-10T00:56:01.293Z] : > command requires scopes: ["ZohoCatalyst.projects.ALL","ZohoCatalyst.functions.ALL","ZohoCatalyst.webapp.ALL","ZohoCatalyst.appsail.Update"]
+[debug] [2025-10-10T00:56:01.328Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778 
+
+[debug] [2025-10-10T00:56:05.682Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 00:56:04 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T00:56:05.687Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/environment 
+
+[debug] [2025-10-10T00:56:05.860Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 00:56:04 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T00:56:05.881Z] : 
+[info] [2025-10-10T00:56:05.882Z] : Executing predeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T00:56:05.882Z] : Executing command > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[info] [2025-10-10T00:56:05.883Z] : > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[debug] [2025-10-10T00:57:59.226Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T01:00:26.625Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 01:00:25 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T01:00:26.633Z] : 
+[info] [2025-10-10T01:00:26.633Z] : Executing postdeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T01:00:26.634Z] : Executing command > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T01:00:26.634Z] : > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T01:00:33.175Z] : 
+[info] [2025-10-10T01:00:33.175Z] : Executing predeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T01:00:33.175Z] : Executing command > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[info] [2025-10-10T01:00:33.176Z] : > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[debug] [2025-10-10T01:01:51.357Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T01:01:54.103Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 01:01:53 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T01:01:54.107Z] : 
+[info] [2025-10-10T01:01:54.107Z] : Executing postdeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T01:01:54.108Z] : Executing command > node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client
+[info] [2025-10-10T01:01:54.108Z] : > node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client
+[info] [2025-10-10T01:01:55.246Z] : 
+[info] [2025-10-10T01:01:55.248Z] : i AppSail(AppSail): URL => https://appsail-50034491410.development.catalystappsail.in
+[info] [2025-10-10T01:01:55.249Z] : √ AppSail(AppSail): deploy successful
+[info] [2025-10-10T01:01:55.250Z] : 
+[info] [2025-10-10T01:01:55.251Z] : i AppSail(AppSail1): URL => https://appsail1-50034491410.development.catalystappsail.in
+[info] [2025-10-10T01:01:55.252Z] : √ AppSail(AppSail1): deploy successful
+[info] [2025-10-10T01:01:55.253Z] : 
+[info] [2025-10-10T01:01:55.254Z] : √ Catalyst deploy complete!
+[debug] [2025-10-10T01:01:55.255Z] : NO ERRORS REGISTERED
+[debug] [2025-10-10T01:01:55.256Z] : EXEC ENDED with event: deploy, message: success
+[debug] [2025-10-10T01:01:55.256Z] : TOTAL DURATION OF COMMAND EXEC : 353996
+[debug] [2025-10-10T01:01:55.713Z] : >>>> HTTP REQUEST : POST https://api.catalyst.zoho.in/baas/v1/cli/logs 
+<request body omitted>
+
+[debug] [2025-10-10T01:02:03.418Z] : <<<< HTTP RESPONSE : 400
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 01:02:02 GMT","content-type":"application/json;charset=ISO-8859-1","content-length":"142","connection":"keep-alive","x-content-type-options":"nosniff","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T01:02:03.419Z] : Response Body : {"status":"failure","data":{"error_code":"MORE_THAN_MAX_LENGTH","message":"Please check if the length of the input is in the correct range"}}
+
+[debug] [2025-10-10T01:02:03.421Z] : Unable to send debug log to server: HTTP Error: 400, Please check if the length of the input is in the correct range
+[debug] [2025-10-10T01:09:26.491Z] : 
+[debug] [2025-10-10T01:09:26.497Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T01:09:26.497Z] : Command:      C:\Program Files\nodejs\node.exe C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\bin\catalyst.js deploy
+[debug] [2025-10-10T01:09:26.498Z] : CLI Version:  1.21.0
+[debug] [2025-10-10T01:09:26.498Z] : Platform:     win32
+[debug] [2025-10-10T01:09:26.499Z] : Node Version: v22.19.0
+[debug] [2025-10-10T01:09:26.499Z] : Time:         Fri Oct 10 2025 06:39:26 GMT+0530 (India Standard Time)
+[debug] [2025-10-10T01:09:26.499Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T01:09:26.499Z] : 
+[debug] [2025-10-10T01:09:27.141Z] : > authorizing via signed-in user option
+[debug] [2025-10-10T01:09:27.142Z] : > command requires scopes: ["ZohoCatalyst.projects.ALL","ZohoCatalyst.functions.ALL","ZohoCatalyst.webapp.ALL","ZohoCatalyst.appsail.Update"]
+[debug] [2025-10-10T01:09:27.177Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778 
+
+[debug] [2025-10-10T01:09:28.736Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 01:09:27 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T01:09:28.741Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/environment 
+
+[debug] [2025-10-10T01:09:29.075Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 01:09:28 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T01:09:29.101Z] : 
+[info] [2025-10-10T01:09:29.102Z] : Executing predeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T01:09:29.102Z] : Executing command > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[info] [2025-10-10T01:09:29.103Z] : > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[debug] [2025-10-10T01:10:36.002Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T01:11:13.344Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 01:11:12 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T01:11:13.351Z] : 
+[info] [2025-10-10T01:11:13.352Z] : Executing postdeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T01:11:13.353Z] : Executing command > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T01:11:13.353Z] : > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T01:11:21.213Z] : 
+[info] [2025-10-10T01:11:21.214Z] : Executing predeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T01:11:21.214Z] : Executing command > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[info] [2025-10-10T01:11:21.215Z] : > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[debug] [2025-10-10T01:12:43.940Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T01:12:52.063Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 01:12:51 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T01:12:52.069Z] : 
+[info] [2025-10-10T01:12:52.069Z] : Executing postdeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T01:12:52.070Z] : Executing command > node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client
+[info] [2025-10-10T01:12:52.070Z] : > node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client
+[info] [2025-10-10T01:12:53.163Z] : 
+[info] [2025-10-10T01:12:53.165Z] : i AppSail(AppSail): URL => https://appsail-50034491410.development.catalystappsail.in
+[info] [2025-10-10T01:12:53.166Z] : √ AppSail(AppSail): deploy successful
+[info] [2025-10-10T01:12:53.167Z] : 
+[info] [2025-10-10T01:12:53.168Z] : i AppSail(AppSail1): URL => https://appsail1-50034491410.development.catalystappsail.in
+[info] [2025-10-10T01:12:53.169Z] : √ AppSail(AppSail1): deploy successful
+[info] [2025-10-10T01:12:53.170Z] : 
+[info] [2025-10-10T01:12:53.170Z] : √ Catalyst deploy complete!
+[debug] [2025-10-10T01:12:53.172Z] : NO ERRORS REGISTERED
+[debug] [2025-10-10T01:12:53.173Z] : EXEC ENDED with event: deploy, message: success
+[debug] [2025-10-10T01:12:53.173Z] : TOTAL DURATION OF COMMAND EXEC : 206057
+[debug] [2025-10-10T01:12:53.625Z] : >>>> HTTP REQUEST : POST https://api.catalyst.zoho.in/baas/v1/cli/logs 
+<request body omitted>
+
+[debug] [2025-10-10T01:13:06.341Z] : <<<< HTTP RESPONSE : 400
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 01:13:05 GMT","content-type":"application/json;charset=ISO-8859-1","content-length":"142","connection":"keep-alive","x-content-type-options":"nosniff","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T01:13:06.343Z] : Response Body : {"status":"failure","data":{"error_code":"MORE_THAN_MAX_LENGTH","message":"Please check if the length of the input is in the correct range"}}
+
+[debug] [2025-10-10T01:13:06.346Z] : Unable to send debug log to server: HTTP Error: 400, Please check if the length of the input is in the correct range
+[debug] [2025-10-10T02:04:01.146Z] : 
+[debug] [2025-10-10T02:04:01.159Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T02:04:01.160Z] : Command:      C:\Program Files\nodejs\node.exe C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\bin\catalyst.js deploy
+[debug] [2025-10-10T02:04:01.161Z] : CLI Version:  1.21.0
+[debug] [2025-10-10T02:04:01.162Z] : Platform:     win32
+[debug] [2025-10-10T02:04:01.162Z] : Node Version: v22.19.0
+[debug] [2025-10-10T02:04:01.162Z] : Time:         Fri Oct 10 2025 07:34:01 GMT+0530 (India Standard Time)
+[debug] [2025-10-10T02:04:01.162Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T02:04:01.163Z] : 
+[debug] [2025-10-10T02:04:02.071Z] : > authorizing via signed-in user option
+[debug] [2025-10-10T02:04:02.072Z] : > command requires scopes: ["ZohoCatalyst.projects.ALL","ZohoCatalyst.functions.ALL","ZohoCatalyst.webapp.ALL","ZohoCatalyst.appsail.Update"]
+[debug] [2025-10-10T02:04:02.118Z] : > refreshing access token <
+[debug] [2025-10-10T02:04:02.120Z] : >>>> HTTP REQUEST : POST https://accounts.zoho.in/oauth/v2/token 
+<request body omitted>
+
+[debug] [2025-10-10T02:04:02.447Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 02:04:01 GMT","content-type":"application/json;charset=UTF-8","content-length":"2419","connection":"keep-alive","cache-control":"no-store","x-content-type-options":"nosniff","pragma":"no-cache","x-frame-options":"SAMEORIGIN","vary":"accept-encoding","content-language":"en-US","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T02:04:02.470Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778 
+
+[debug] [2025-10-10T02:04:02.718Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 02:04:01 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T02:04:02.722Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/environment 
+
+[debug] [2025-10-10T02:04:02.789Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 02:04:01 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T02:04:02.820Z] : 
+[info] [2025-10-10T02:04:02.821Z] : Executing predeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T02:04:02.821Z] : Executing command > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[info] [2025-10-10T02:04:02.822Z] : > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[debug] [2025-10-10T02:05:41.884Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T02:06:29.304Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 02:06:28 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T02:06:29.314Z] : 
+[info] [2025-10-10T02:06:29.315Z] : Executing postdeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T02:06:29.315Z] : Executing command > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T02:06:29.316Z] : > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T02:06:44.161Z] : 
+[info] [2025-10-10T02:06:44.163Z] : Executing predeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T02:06:44.163Z] : Executing command > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[info] [2025-10-10T02:06:44.163Z] : > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[debug] [2025-10-10T02:08:31.309Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T02:08:35.146Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 02:08:34 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T02:08:35.151Z] : 
+[info] [2025-10-10T02:08:35.152Z] : Executing postdeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T02:08:35.153Z] : Executing command > node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client
+[info] [2025-10-10T02:08:35.153Z] : > node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client
+[info] [2025-10-10T02:08:36.815Z] : 
+[info] [2025-10-10T02:08:36.818Z] : i AppSail(AppSail): URL => https://appsail-50034491410.development.catalystappsail.in
+[info] [2025-10-10T02:08:36.819Z] : √ AppSail(AppSail): deploy successful
+[info] [2025-10-10T02:08:36.821Z] : 
+[info] [2025-10-10T02:08:36.822Z] : i AppSail(AppSail1): URL => https://appsail1-50034491410.development.catalystappsail.in
+[info] [2025-10-10T02:08:36.823Z] : √ AppSail(AppSail1): deploy successful
+[info] [2025-10-10T02:08:36.824Z] : 
+[info] [2025-10-10T02:08:36.824Z] : √ Catalyst deploy complete!
+[debug] [2025-10-10T02:08:36.825Z] : NO ERRORS REGISTERED
+[debug] [2025-10-10T02:08:36.826Z] : EXEC ENDED with event: deploy, message: success
+[debug] [2025-10-10T02:08:36.826Z] : TOTAL DURATION OF COMMAND EXEC : 274795
+[debug] [2025-10-10T02:08:37.476Z] : >>>> HTTP REQUEST : POST https://api.catalyst.zoho.in/baas/v1/cli/logs 
+<request body omitted>
+
+[debug] [2025-10-10T02:08:45.936Z] : <<<< HTTP RESPONSE : 400
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 02:08:44 GMT","content-type":"application/json;charset=ISO-8859-1","content-length":"142","connection":"keep-alive","x-content-type-options":"nosniff","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T02:08:45.937Z] : Response Body : {"status":"failure","data":{"error_code":"MORE_THAN_MAX_LENGTH","message":"Please check if the length of the input is in the correct range"}}
+
+[debug] [2025-10-10T02:08:45.938Z] : Unable to send debug log to server: HTTP Error: 400, Please check if the length of the input is in the correct range
+[debug] [2025-10-10T02:13:58.518Z] : 
+[debug] [2025-10-10T02:13:58.523Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T02:13:58.523Z] : Command:      C:\Program Files\nodejs\node.exe C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\bin\catalyst.js deploy
+[debug] [2025-10-10T02:13:58.524Z] : CLI Version:  1.21.0
+[debug] [2025-10-10T02:13:58.524Z] : Platform:     win32
+[debug] [2025-10-10T02:13:58.524Z] : Node Version: v22.19.0
+[debug] [2025-10-10T02:13:58.525Z] : Time:         Fri Oct 10 2025 07:43:58 GMT+0530 (India Standard Time)
+[debug] [2025-10-10T02:13:58.525Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T02:13:58.525Z] : 
+[debug] [2025-10-10T02:13:59.138Z] : > authorizing via signed-in user option
+[debug] [2025-10-10T02:13:59.139Z] : > command requires scopes: ["ZohoCatalyst.projects.ALL","ZohoCatalyst.functions.ALL","ZohoCatalyst.webapp.ALL","ZohoCatalyst.appsail.Update"]
+[debug] [2025-10-10T02:13:59.165Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778 
+
+[debug] [2025-10-10T02:13:59.459Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 02:13:58 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T02:13:59.466Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/environment 
+
+[debug] [2025-10-10T02:13:59.547Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 02:13:58 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T02:13:59.570Z] : 
+[info] [2025-10-10T02:13:59.571Z] : Executing predeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T02:13:59.572Z] : Executing command > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[info] [2025-10-10T02:13:59.572Z] : > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[debug] [2025-10-10T02:15:30.724Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T02:16:13.363Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 02:16:12 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T02:16:13.373Z] : 
+[info] [2025-10-10T02:16:13.374Z] : Executing postdeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T02:16:13.374Z] : Executing command > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T02:16:13.375Z] : > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T02:16:26.460Z] : 
+[info] [2025-10-10T02:16:26.461Z] : Executing predeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T02:16:26.462Z] : Executing command > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[info] [2025-10-10T02:16:26.463Z] : > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[debug] [2025-10-10T02:18:18.808Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T02:18:22.326Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 02:18:21 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T02:18:22.332Z] : 
+[info] [2025-10-10T02:18:22.333Z] : Executing postdeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T02:18:22.333Z] : Executing command > node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client
+[info] [2025-10-10T02:18:22.333Z] : > node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client
+[info] [2025-10-10T02:18:24.404Z] : 
+[info] [2025-10-10T02:18:24.408Z] : i AppSail(AppSail): URL => https://appsail-50034491410.development.catalystappsail.in
+[info] [2025-10-10T02:18:24.409Z] : √ AppSail(AppSail): deploy successful
+[info] [2025-10-10T02:18:24.411Z] : 
+[info] [2025-10-10T02:18:24.411Z] : i AppSail(AppSail1): URL => https://appsail1-50034491410.development.catalystappsail.in
+[info] [2025-10-10T02:18:24.413Z] : √ AppSail(AppSail1): deploy successful
+[info] [2025-10-10T02:18:24.414Z] : 
+[info] [2025-10-10T02:18:24.415Z] : √ Catalyst deploy complete!
+[debug] [2025-10-10T02:18:24.417Z] : NO ERRORS REGISTERED
+[debug] [2025-10-10T02:18:24.419Z] : EXEC ENDED with event: deploy, message: success
+[debug] [2025-10-10T02:18:24.420Z] : TOTAL DURATION OF COMMAND EXEC : 265304
+[debug] [2025-10-10T02:18:25.235Z] : >>>> HTTP REQUEST : POST https://api.catalyst.zoho.in/baas/v1/cli/logs 
+<request body omitted>
+
+[debug] [2025-10-10T02:18:45.421Z] : <<<< HTTP RESPONSE : 400
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 02:18:44 GMT","content-type":"application/json;charset=ISO-8859-1","content-length":"142","connection":"keep-alive","x-content-type-options":"nosniff","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T02:18:45.423Z] : Response Body : {"status":"failure","data":{"error_code":"MORE_THAN_MAX_LENGTH","message":"Please check if the length of the input is in the correct range"}}
+
+[debug] [2025-10-10T02:18:45.425Z] : Unable to send debug log to server: HTTP Error: 400, Please check if the length of the input is in the correct range
+[debug] [2025-10-10T02:27:26.331Z] : 
+[debug] [2025-10-10T02:27:26.334Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T02:27:26.335Z] : Command:      C:\Program Files\nodejs\node.exe C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\bin\catalyst.js deploy
+[debug] [2025-10-10T02:27:26.335Z] : CLI Version:  1.21.0
+[debug] [2025-10-10T02:27:26.336Z] : Platform:     win32
+[debug] [2025-10-10T02:27:26.336Z] : Node Version: v22.19.0
+[debug] [2025-10-10T02:27:26.336Z] : Time:         Fri Oct 10 2025 07:57:26 GMT+0530 (India Standard Time)
+[debug] [2025-10-10T02:27:26.336Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T02:27:26.336Z] : 
+[debug] [2025-10-10T02:27:26.762Z] : > authorizing via signed-in user option
+[debug] [2025-10-10T02:27:26.763Z] : > command requires scopes: ["ZohoCatalyst.projects.ALL","ZohoCatalyst.functions.ALL","ZohoCatalyst.webapp.ALL","ZohoCatalyst.appsail.Update"]
+[debug] [2025-10-10T02:27:26.781Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778 
+
+[debug] [2025-10-10T02:27:30.141Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 02:27:29 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T02:27:30.144Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/environment 
+
+[debug] [2025-10-10T02:27:30.217Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 02:27:29 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T02:27:30.229Z] : 
+[info] [2025-10-10T02:27:30.229Z] : Executing predeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T02:27:30.230Z] : Executing command > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[info] [2025-10-10T02:27:30.230Z] : > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[debug] [2025-10-10T02:28:29.764Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T02:28:43.551Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 02:28:42 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T02:28:43.555Z] : 
+[info] [2025-10-10T02:28:43.556Z] : Executing postdeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T02:28:43.556Z] : Executing command > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T02:28:43.556Z] : > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T02:28:50.958Z] : 
+[info] [2025-10-10T02:28:50.959Z] : Executing predeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T02:28:50.959Z] : Executing command > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[info] [2025-10-10T02:28:50.960Z] : > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[debug] [2025-10-10T02:30:17.253Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T02:30:26.934Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 02:30:25 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T02:30:26.937Z] : 
+[info] [2025-10-10T02:30:26.938Z] : Executing postdeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T02:30:26.938Z] : Executing command > node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client
+[info] [2025-10-10T02:30:26.939Z] : > node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client
+[info] [2025-10-10T02:30:28.229Z] : 
+[info] [2025-10-10T02:30:28.232Z] : i AppSail(AppSail): URL => https://appsail-50034491410.development.catalystappsail.in
+[info] [2025-10-10T02:30:28.233Z] : √ AppSail(AppSail): deploy successful
+[info] [2025-10-10T02:30:28.234Z] : 
+[info] [2025-10-10T02:30:28.235Z] : i AppSail(AppSail1): URL => https://appsail1-50034491410.development.catalystappsail.in
+[info] [2025-10-10T02:30:28.237Z] : √ AppSail(AppSail1): deploy successful
+[info] [2025-10-10T02:30:28.237Z] : 
+[info] [2025-10-10T02:30:28.238Z] : √ Catalyst deploy complete!
+[debug] [2025-10-10T02:30:28.240Z] : NO ERRORS REGISTERED
+[debug] [2025-10-10T02:30:28.243Z] : EXEC ENDED with event: deploy, message: success
+[debug] [2025-10-10T02:30:28.243Z] : TOTAL DURATION OF COMMAND EXEC : 181495
+[debug] [2025-10-10T02:30:28.696Z] : >>>> HTTP REQUEST : POST https://api.catalyst.zoho.in/baas/v1/cli/logs 
+<request body omitted>
+
+[debug] [2025-10-10T02:30:42.826Z] : <<<< HTTP RESPONSE : 400
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 02:30:41 GMT","content-type":"application/json;charset=ISO-8859-1","content-length":"142","connection":"keep-alive","x-content-type-options":"nosniff","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T02:30:42.827Z] : Response Body : {"status":"failure","data":{"error_code":"MORE_THAN_MAX_LENGTH","message":"Please check if the length of the input is in the correct range"}}
+
+[debug] [2025-10-10T02:30:42.830Z] : Unable to send debug log to server: HTTP Error: 400, Please check if the length of the input is in the correct range
+[debug] [2025-10-10T04:09:24.861Z] : 
+[debug] [2025-10-10T04:09:24.865Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T04:09:24.866Z] : Command:      C:\Program Files\nodejs\node.exe C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\bin\catalyst.js deploy
+[debug] [2025-10-10T04:09:24.868Z] : CLI Version:  1.21.0
+[debug] [2025-10-10T04:09:24.869Z] : Platform:     win32
+[debug] [2025-10-10T04:09:24.869Z] : Node Version: v22.19.0
+[debug] [2025-10-10T04:09:24.869Z] : Time:         Fri Oct 10 2025 09:39:24 GMT+0530 (India Standard Time)
+[debug] [2025-10-10T04:09:24.869Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T04:09:24.869Z] : 
+[debug] [2025-10-10T04:09:25.742Z] : > authorizing via signed-in user option
+[debug] [2025-10-10T04:09:25.744Z] : > command requires scopes: ["ZohoCatalyst.projects.ALL","ZohoCatalyst.functions.ALL","ZohoCatalyst.webapp.ALL","ZohoCatalyst.appsail.Update"]
+[debug] [2025-10-10T04:09:25.777Z] : > refreshing access token <
+[debug] [2025-10-10T04:09:25.780Z] : >>>> HTTP REQUEST : POST https://accounts.zoho.in/oauth/v2/token 
+<request body omitted>
+
+[debug] [2025-10-10T04:09:27.276Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 04:09:26 GMT","content-type":"application/json;charset=UTF-8","content-length":"2419","connection":"keep-alive","cache-control":"no-store","x-content-type-options":"nosniff","pragma":"no-cache","x-frame-options":"SAMEORIGIN","vary":"accept-encoding","content-language":"en-US","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T04:09:27.288Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778 
+
+[debug] [2025-10-10T04:09:27.564Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 04:09:26 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T04:09:27.566Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/environment 
+
+[debug] [2025-10-10T04:09:27.657Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 04:09:26 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T04:09:27.680Z] : 
+[info] [2025-10-10T04:09:27.680Z] : Executing predeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T04:09:27.680Z] : Executing command > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[info] [2025-10-10T04:09:27.681Z] : > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[debug] [2025-10-10T04:10:30.003Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T04:11:17.084Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 04:11:15 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T04:11:17.092Z] : 
+[info] [2025-10-10T04:11:17.094Z] : Executing postdeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T04:11:17.094Z] : Executing command > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T04:11:17.095Z] : > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T04:11:30.545Z] : 
+[info] [2025-10-10T04:11:30.547Z] : Executing predeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T04:11:30.548Z] : Executing command > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[info] [2025-10-10T04:11:30.549Z] : > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[debug] [2025-10-10T04:12:54.425Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T04:13:00.000Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 04:12:58 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T04:13:00.004Z] : 
+[info] [2025-10-10T04:13:00.005Z] : Executing postdeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T04:13:00.006Z] : Executing command > node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client
+[info] [2025-10-10T04:13:00.006Z] : > node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client
+[info] [2025-10-10T04:13:01.386Z] : 
+[info] [2025-10-10T04:13:01.388Z] : i AppSail(AppSail): URL => https://appsail-50034491410.development.catalystappsail.in
+[info] [2025-10-10T04:13:01.390Z] : √ AppSail(AppSail): deploy successful
+[info] [2025-10-10T04:13:01.391Z] : 
+[info] [2025-10-10T04:13:01.392Z] : i AppSail(AppSail1): URL => https://appsail1-50034491410.development.catalystappsail.in
+[info] [2025-10-10T04:13:01.393Z] : √ AppSail(AppSail1): deploy successful
+[info] [2025-10-10T04:13:01.393Z] : 
+[info] [2025-10-10T04:13:01.394Z] : √ Catalyst deploy complete!
+[debug] [2025-10-10T04:13:01.396Z] : NO ERRORS REGISTERED
+[debug] [2025-10-10T04:13:01.397Z] : EXEC ENDED with event: deploy, message: success
+[debug] [2025-10-10T04:13:01.397Z] : TOTAL DURATION OF COMMAND EXEC : 215686
+[debug] [2025-10-10T04:13:02.147Z] : >>>> HTTP REQUEST : POST https://api.catalyst.zoho.in/baas/v1/cli/logs 
+<request body omitted>
+
+[debug] [2025-10-10T04:13:25.130Z] : <<<< HTTP RESPONSE : 400
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 04:13:23 GMT","content-type":"application/json;charset=ISO-8859-1","content-length":"142","connection":"keep-alive","x-content-type-options":"nosniff","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T04:13:25.132Z] : Response Body : {"status":"failure","data":{"error_code":"MORE_THAN_MAX_LENGTH","message":"Please check if the length of the input is in the correct range"}}
+
+[debug] [2025-10-10T04:13:25.134Z] : Unable to send debug log to server: HTTP Error: 400, Please check if the length of the input is in the correct range
+[debug] [2025-10-10T04:23:35.917Z] : 
+[debug] [2025-10-10T04:23:35.920Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T04:23:35.921Z] : Command:      C:\Program Files\nodejs\node.exe C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\bin\catalyst.js deploy
+[debug] [2025-10-10T04:23:35.921Z] : CLI Version:  1.21.0
+[debug] [2025-10-10T04:23:35.922Z] : Platform:     win32
+[debug] [2025-10-10T04:23:35.922Z] : Node Version: v22.19.0
+[debug] [2025-10-10T04:23:35.922Z] : Time:         Fri Oct 10 2025 09:53:35 GMT+0530 (India Standard Time)
+[debug] [2025-10-10T04:23:35.922Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T04:23:35.922Z] : 
+[debug] [2025-10-10T04:23:36.414Z] : > authorizing via signed-in user option
+[debug] [2025-10-10T04:23:36.415Z] : > command requires scopes: ["ZohoCatalyst.projects.ALL","ZohoCatalyst.functions.ALL","ZohoCatalyst.webapp.ALL","ZohoCatalyst.appsail.Update"]
+[debug] [2025-10-10T04:23:36.441Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778 
+
+[debug] [2025-10-10T04:23:36.773Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 04:23:35 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T04:23:36.779Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/environment 
+
+[debug] [2025-10-10T04:23:36.845Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 04:23:35 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T04:23:36.873Z] : 
+[info] [2025-10-10T04:23:36.873Z] : Executing predeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T04:23:36.874Z] : Executing command > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[info] [2025-10-10T04:23:36.874Z] : > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[debug] [2025-10-10T04:24:40.298Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T04:25:20.916Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 04:25:19 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T04:25:20.929Z] : 
+[info] [2025-10-10T04:25:20.930Z] : Executing postdeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T04:25:20.930Z] : Executing command > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T04:25:20.931Z] : > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T04:25:23.285Z] : 
+[info] [2025-10-10T04:25:23.286Z] : Executing predeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T04:25:23.286Z] : Executing command > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[info] [2025-10-10T04:25:23.287Z] : > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[debug] [2025-10-10T04:27:01.702Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T04:27:13.140Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 04:27:11 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T04:27:13.148Z] : 
+[info] [2025-10-10T04:27:13.148Z] : Executing postdeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T04:27:13.148Z] : Executing command > node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client
+[info] [2025-10-10T04:27:13.148Z] : > node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client
+[info] [2025-10-10T04:27:14.347Z] : 
+[info] [2025-10-10T04:27:14.349Z] : i AppSail(AppSail): URL => https://appsail-50034491410.development.catalystappsail.in
+[info] [2025-10-10T04:27:14.350Z] : √ AppSail(AppSail): deploy successful
+[info] [2025-10-10T04:27:14.351Z] : 
+[info] [2025-10-10T04:27:14.352Z] : i AppSail(AppSail1): URL => https://appsail1-50034491410.development.catalystappsail.in
+[info] [2025-10-10T04:27:14.353Z] : √ AppSail(AppSail1): deploy successful
+[info] [2025-10-10T04:27:14.354Z] : 
+[info] [2025-10-10T04:27:14.354Z] : √ Catalyst deploy complete!
+[debug] [2025-10-10T04:27:14.355Z] : NO ERRORS REGISTERED
+[debug] [2025-10-10T04:27:14.356Z] : EXEC ENDED with event: deploy, message: success
+[debug] [2025-10-10T04:27:14.356Z] : TOTAL DURATION OF COMMAND EXEC : 217962
+[debug] [2025-10-10T04:27:14.820Z] : >>>> HTTP REQUEST : POST https://api.catalyst.zoho.in/baas/v1/cli/logs 
+<request body omitted>
+
+[debug] [2025-10-10T04:27:44.964Z] : <<<< HTTP RESPONSE : 400
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 04:27:43 GMT","content-type":"application/json;charset=ISO-8859-1","content-length":"142","connection":"keep-alive","x-content-type-options":"nosniff","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T04:27:44.966Z] : Response Body : {"status":"failure","data":{"error_code":"MORE_THAN_MAX_LENGTH","message":"Please check if the length of the input is in the correct range"}}
+
+[debug] [2025-10-10T04:27:44.971Z] : Unable to send debug log to server: HTTP Error: 400, Please check if the length of the input is in the correct range
+[debug] [2025-10-10T04:58:28.749Z] : 
+[debug] [2025-10-10T04:58:28.752Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T04:58:28.752Z] : Command:      C:\Program Files\nodejs\node.exe C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\bin\catalyst.js deploy
+[debug] [2025-10-10T04:58:28.753Z] : CLI Version:  1.21.0
+[debug] [2025-10-10T04:58:28.753Z] : Platform:     win32
+[debug] [2025-10-10T04:58:28.754Z] : Node Version: v22.19.0
+[debug] [2025-10-10T04:58:28.755Z] : Time:         Fri Oct 10 2025 10:28:28 GMT+0530 (India Standard Time)
+[debug] [2025-10-10T04:58:28.756Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T04:58:28.756Z] : 
+[debug] [2025-10-10T04:58:29.509Z] : > authorizing via signed-in user option
+[debug] [2025-10-10T04:58:29.509Z] : > command requires scopes: ["ZohoCatalyst.projects.ALL","ZohoCatalyst.functions.ALL","ZohoCatalyst.webapp.ALL","ZohoCatalyst.appsail.Update"]
+[debug] [2025-10-10T04:58:29.537Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778 
+
+[debug] [2025-10-10T04:58:32.951Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 04:58:30 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T04:58:32.954Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/environment 
+
+[debug] [2025-10-10T04:58:33.885Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 04:58:31 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T04:58:33.916Z] : 
+[info] [2025-10-10T04:58:33.916Z] : Executing predeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T04:58:33.916Z] : Executing command > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[info] [2025-10-10T04:58:33.917Z] : > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[debug] [2025-10-10T05:01:28.461Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T05:03:43.609Z] : CatalystError: API Error: write ECONNRESET
+    at API.<anonymous> (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\internal\api.js:229:32)
+    at Generator.next (<anonymous>)
+    at C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\internal\api.js:31:71
+    at new Promise (<anonymous>)
+    at __awaiter (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\internal\api.js:27:12)
+    at Request._callback (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\internal\api.js:209:67)
+    at self.callback (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\node_modules\request\request.js:185:22)
+    at Request.emit (node:events:531:35)
+    at Request.onRequestError (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\node_modules\request\request.js:877:8)
+    at ClientRequest.emit (node:events:519:28) {
+  status: 500,
+  exit: 2,
+  original: Error: write ECONNRESET
+      at WriteWrap.onWriteComplete [as oncomplete] (node:internal/stream_base_commons:87:19) {
+    errno: -4077,
+    code: 'ECONNRESET',
+    syscall: 'write'
+  },
+  context: undefined,
+  errorId: undefined,
+  arg: undefined,
+  skipHelp: false,
+  fileName: 'C:\\Users\\arthu\\AppData\\Roaming\\npm\\node_modules\\zcatalyst-cli\\lib\\internal\\api'
+}
+[info] [2025-10-10T05:03:43.612Z] : 
+[info] [2025-10-10T05:03:43.613Z] : Executing predeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T05:03:43.613Z] : Executing command > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[info] [2025-10-10T05:03:43.615Z] : > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[debug] [2025-10-10T05:04:48.288Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T05:05:01.614Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 05:05:00 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T05:05:01.619Z] : 
+[info] [2025-10-10T05:05:01.620Z] : Executing postdeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T05:05:01.620Z] : Executing command > node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client
+[info] [2025-10-10T05:05:01.620Z] : > node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client
+[warn] [2025-10-10T05:05:02.613Z] : ‼ Deploy of AppSail [AppSail] was unsuccessful since API Error: write ECONNRESET
+[info] [2025-10-10T05:05:02.614Z] : 
+[info] [2025-10-10T05:05:02.616Z] : i AppSail(AppSail1): URL => https://appsail1-50034491410.development.catalystappsail.in
+[info] [2025-10-10T05:05:02.617Z] : √ AppSail(AppSail1): deploy successful
+[info] [2025-10-10T05:05:02.617Z] : 
+[info] [2025-10-10T05:05:02.618Z] : √ Catalyst deploy complete!
+[error] [2025-10-10T05:05:02.651Z] : × API Error: write ECONNRESET
+[debug] [2025-10-10T05:05:02.652Z] : Error Stack: CatalystError: API Error: write ECONNRESET
+    at API.<anonymous> (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\internal\api.js:229:32)
+    at Generator.next (<anonymous>)
+    at C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\internal\api.js:31:71
+    at new Promise (<anonymous>)
+    at __awaiter (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\internal\api.js:27:12)
+    at Request._callback (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\internal\api.js:209:67)
+    at self.callback (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\node_modules\request\request.js:185:22)
+    at Request.emit (node:events:531:35)
+    at Request.onRequestError (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\node_modules\request\request.js:877:8)
+    at ClientRequest.emit (node:events:519:28)
+[debug] [2025-10-10T05:05:02.652Z] : Original Error: Error: write ECONNRESET
+    at WriteWrap.onWriteComplete [as oncomplete] (node:internal/stream_base_commons:87:19)
+[debug] [2025-10-10T05:05:02.652Z] : Error Status: 500
+[info] [2025-10-10T05:05:02.652Z] : Kindly contact Catalyst support [support@zohocatalyst.com] if you need any further assistance
+[debug] [2025-10-10T05:05:02.653Z] : EXEC ENDED with event: deploy, message: success
+[debug] [2025-10-10T05:05:02.654Z] : TOTAL DURATION OF COMMAND EXEC : 393136
+[debug] [2025-10-10T05:05:03.085Z] : >>>> HTTP REQUEST : POST https://api.catalyst.zoho.in/baas/v1/cli/logs 
+<request body omitted>
+
+[debug] [2025-10-10T05:06:03.303Z] : <<<< HTTP RESPONSE : 400
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 05:06:02 GMT","content-type":"application/json;charset=ISO-8859-1","content-length":"142","connection":"keep-alive","x-content-type-options":"nosniff","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T05:06:03.304Z] : Response Body : {"status":"failure","data":{"error_code":"MORE_THAN_MAX_LENGTH","message":"Please check if the length of the input is in the correct range"}}
+
+[debug] [2025-10-10T05:06:03.307Z] : Unable to send debug log to server: HTTP Error: 400, Please check if the length of the input is in the correct range
+[debug] [2025-10-10T05:06:23.836Z] : 
+[debug] [2025-10-10T05:06:23.838Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T05:06:23.838Z] : Command:      C:\Program Files\nodejs\node.exe C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\bin\catalyst.js deploy
+[debug] [2025-10-10T05:06:23.839Z] : CLI Version:  1.21.0
+[debug] [2025-10-10T05:06:23.839Z] : Platform:     win32
+[debug] [2025-10-10T05:06:23.839Z] : Node Version: v22.19.0
+[debug] [2025-10-10T05:06:23.839Z] : Time:         Fri Oct 10 2025 10:36:23 GMT+0530 (India Standard Time)
+[debug] [2025-10-10T05:06:23.839Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T05:06:23.839Z] : 
+[debug] [2025-10-10T05:06:24.303Z] : > authorizing via signed-in user option
+[debug] [2025-10-10T05:06:24.303Z] : > command requires scopes: ["ZohoCatalyst.projects.ALL","ZohoCatalyst.functions.ALL","ZohoCatalyst.webapp.ALL","ZohoCatalyst.appsail.Update"]
+[debug] [2025-10-10T05:06:24.322Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778 
+
+[debug] [2025-10-10T05:06:24.700Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 05:06:23 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T05:06:24.704Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/environment 
+
+[debug] [2025-10-10T05:06:24.785Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 05:06:23 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T05:06:24.803Z] : 
+[info] [2025-10-10T05:06:24.804Z] : Executing predeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T05:06:24.804Z] : Executing command > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[info] [2025-10-10T05:06:24.805Z] : > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[debug] [2025-10-10T05:06:45.836Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T05:07:47.076Z] : CatalystError: API Error: write ECONNRESET
+    at API.<anonymous> (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\internal\api.js:229:32)
+    at Generator.next (<anonymous>)
+    at C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\internal\api.js:31:71
+    at new Promise (<anonymous>)
+    at __awaiter (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\internal\api.js:27:12)
+    at Request._callback (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\internal\api.js:209:67)
+    at self.callback (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\node_modules\request\request.js:185:22)
+    at Request.emit (node:events:531:35)
+    at Request.onRequestError (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\node_modules\request\request.js:877:8)
+    at ClientRequest.emit (node:events:519:28) {
+  status: 500,
+  exit: 2,
+  original: Error: write ECONNRESET
+      at WriteWrap.onWriteComplete [as oncomplete] (node:internal/stream_base_commons:87:19) {
+    errno: -4077,
+    code: 'ECONNRESET',
+    syscall: 'write'
+  },
+  context: undefined,
+  errorId: undefined,
+  arg: undefined,
+  skipHelp: false,
+  fileName: 'C:\\Users\\arthu\\AppData\\Roaming\\npm\\node_modules\\zcatalyst-cli\\lib\\internal\\api'
+}
+[info] [2025-10-10T05:07:47.078Z] : 
+[info] [2025-10-10T05:07:47.078Z] : Executing predeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T05:07:47.078Z] : Executing command > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[info] [2025-10-10T05:07:47.079Z] : > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[debug] [2025-10-10T05:08:48.474Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T05:09:11.838Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 05:09:09 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T05:09:11.841Z] : 
+[info] [2025-10-10T05:09:11.842Z] : Executing postdeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T05:09:11.842Z] : Executing command > node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client
+[info] [2025-10-10T05:09:11.842Z] : > node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client
+[warn] [2025-10-10T05:09:13.164Z] : ‼ Deploy of AppSail [AppSail] was unsuccessful since API Error: write ECONNRESET
+[info] [2025-10-10T05:09:13.165Z] : 
+[info] [2025-10-10T05:09:13.166Z] : i AppSail(AppSail1): URL => https://appsail1-50034491410.development.catalystappsail.in
+[info] [2025-10-10T05:09:13.167Z] : √ AppSail(AppSail1): deploy successful
+[info] [2025-10-10T05:09:13.168Z] : 
+[info] [2025-10-10T05:09:13.168Z] : √ Catalyst deploy complete!
+[error] [2025-10-10T05:09:13.172Z] : × API Error: write ECONNRESET
+[debug] [2025-10-10T05:09:13.173Z] : Error Stack: CatalystError: API Error: write ECONNRESET
+    at API.<anonymous> (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\internal\api.js:229:32)
+    at Generator.next (<anonymous>)
+    at C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\internal\api.js:31:71
+    at new Promise (<anonymous>)
+    at __awaiter (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\internal\api.js:27:12)
+    at Request._callback (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\internal\api.js:209:67)
+    at self.callback (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\node_modules\request\request.js:185:22)
+    at Request.emit (node:events:531:35)
+    at Request.onRequestError (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\node_modules\request\request.js:877:8)
+    at ClientRequest.emit (node:events:519:28)
+[debug] [2025-10-10T05:09:13.173Z] : Original Error: Error: write ECONNRESET
+    at WriteWrap.onWriteComplete [as oncomplete] (node:internal/stream_base_commons:87:19)
+[debug] [2025-10-10T05:09:13.173Z] : Error Status: 500
+[info] [2025-10-10T05:09:13.174Z] : Kindly contact Catalyst support [support@zohocatalyst.com] if you need any further assistance
+[debug] [2025-10-10T05:09:13.175Z] : EXEC ENDED with event: deploy, message: success
+[debug] [2025-10-10T05:09:13.175Z] : TOTAL DURATION OF COMMAND EXEC : 168886
+[debug] [2025-10-10T05:09:13.566Z] : >>>> HTTP REQUEST : POST https://api.catalyst.zoho.in/baas/v1/cli/logs 
+<request body omitted>
+
+[debug] [2025-10-10T05:10:04.879Z] : 
+[debug] [2025-10-10T05:10:04.882Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T05:10:04.883Z] : Command:      C:\Program Files\nodejs\node.exe C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\bin\catalyst.js deploy
+[debug] [2025-10-10T05:10:04.883Z] : CLI Version:  1.21.0
+[debug] [2025-10-10T05:10:04.883Z] : Platform:     win32
+[debug] [2025-10-10T05:10:04.884Z] : Node Version: v22.19.0
+[debug] [2025-10-10T05:10:04.884Z] : Time:         Fri Oct 10 2025 10:40:04 GMT+0530 (India Standard Time)
+[debug] [2025-10-10T05:10:04.884Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T05:10:04.884Z] : 
+[debug] [2025-10-10T05:10:05.376Z] : > authorizing via signed-in user option
+[debug] [2025-10-10T05:10:05.377Z] : > command requires scopes: ["ZohoCatalyst.projects.ALL","ZohoCatalyst.functions.ALL","ZohoCatalyst.webapp.ALL","ZohoCatalyst.appsail.Update"]
+[debug] [2025-10-10T05:10:05.400Z] : > refreshing access token <
+[debug] [2025-10-10T05:10:05.402Z] : >>>> HTTP REQUEST : POST https://accounts.zoho.in/oauth/v2/token 
+<request body omitted>
+
+[debug] [2025-10-10T05:10:07.122Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 05:10:05 GMT","content-type":"application/json;charset=UTF-8","content-length":"2419","connection":"keep-alive","cache-control":"no-store","x-content-type-options":"nosniff","pragma":"no-cache","x-frame-options":"SAMEORIGIN","vary":"accept-encoding","content-language":"en-US","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T05:10:07.134Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778 
+
+[debug] [2025-10-10T05:10:07.488Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 05:10:06 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T05:10:07.490Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/environment 
+
+[debug] [2025-10-10T05:10:07.586Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 05:10:06 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T05:10:07.605Z] : 
+[info] [2025-10-10T05:10:07.606Z] : Executing predeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T05:10:07.606Z] : Executing command > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[info] [2025-10-10T05:10:07.606Z] : > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[debug] [2025-10-10T05:10:26.402Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T05:12:05.060Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 05:12:03 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T05:12:05.071Z] : 
+[info] [2025-10-10T05:12:05.074Z] : Executing postdeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T05:12:05.075Z] : Executing command > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T05:12:05.076Z] : > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T05:12:11.671Z] : 
+[info] [2025-10-10T05:12:11.672Z] : Executing predeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T05:12:11.673Z] : Executing command > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[info] [2025-10-10T05:12:11.674Z] : > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[debug] [2025-10-10T05:13:14.403Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T05:14:11.943Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 05:14:07 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T05:14:11.948Z] : 
+[info] [2025-10-10T05:14:11.948Z] : Executing postdeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T05:14:11.948Z] : Executing command > node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client
+[info] [2025-10-10T05:14:11.948Z] : > node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client
+[info] [2025-10-10T05:14:13.307Z] : 
+[info] [2025-10-10T05:14:13.309Z] : i AppSail(AppSail): URL => https://appsail-50034491410.development.catalystappsail.in
+[info] [2025-10-10T05:14:13.311Z] : √ AppSail(AppSail): deploy successful
+[info] [2025-10-10T05:14:13.312Z] : 
+[info] [2025-10-10T05:14:13.313Z] : i AppSail(AppSail1): URL => https://appsail1-50034491410.development.catalystappsail.in
+[info] [2025-10-10T05:14:13.314Z] : √ AppSail(AppSail1): deploy successful
+[info] [2025-10-10T05:14:13.314Z] : 
+[info] [2025-10-10T05:14:13.315Z] : √ Catalyst deploy complete!
+[debug] [2025-10-10T05:14:13.316Z] : NO ERRORS REGISTERED
+[debug] [2025-10-10T05:14:13.317Z] : EXEC ENDED with event: deploy, message: success
+[debug] [2025-10-10T05:14:13.317Z] : TOTAL DURATION OF COMMAND EXEC : 247962
+[debug] [2025-10-10T05:14:13.674Z] : >>>> HTTP REQUEST : POST https://api.catalyst.zoho.in/baas/v1/cli/logs 
+<request body omitted>
+
+[debug] [2025-10-10T05:14:52.074Z] : <<<< HTTP RESPONSE : 400
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 05:14:50 GMT","content-type":"application/json;charset=ISO-8859-1","content-length":"142","connection":"keep-alive","x-content-type-options":"nosniff","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T05:14:52.075Z] : Response Body : {"status":"failure","data":{"error_code":"MORE_THAN_MAX_LENGTH","message":"Please check if the length of the input is in the correct range"}}
+
+[debug] [2025-10-10T05:14:52.078Z] : Unable to send debug log to server: HTTP Error: 400, Please check if the length of the input is in the correct range
+[debug] [2025-10-10T05:17:53.216Z] : 
+[debug] [2025-10-10T05:17:53.219Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T05:17:53.219Z] : Command:      C:\Program Files\nodejs\node.exe C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\bin\catalyst.js deploy
+[debug] [2025-10-10T05:17:53.219Z] : CLI Version:  1.21.0
+[debug] [2025-10-10T05:17:53.220Z] : Platform:     win32
+[debug] [2025-10-10T05:17:53.221Z] : Node Version: v22.19.0
+[debug] [2025-10-10T05:17:53.221Z] : Time:         Fri Oct 10 2025 10:47:53 GMT+0530 (India Standard Time)
+[debug] [2025-10-10T05:17:53.221Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T05:17:53.221Z] : 
+[debug] [2025-10-10T05:17:53.699Z] : > authorizing via signed-in user option
+[debug] [2025-10-10T05:17:53.700Z] : > command requires scopes: ["ZohoCatalyst.projects.ALL","ZohoCatalyst.functions.ALL","ZohoCatalyst.webapp.ALL","ZohoCatalyst.appsail.Update"]
+[debug] [2025-10-10T05:17:53.720Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778 
+
+[debug] [2025-10-10T05:17:54.075Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 05:17:52 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T05:17:54.080Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/environment 
+
+[debug] [2025-10-10T05:17:54.164Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 05:17:52 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T05:17:54.183Z] : 
+[info] [2025-10-10T05:17:54.184Z] : Executing predeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T05:17:54.184Z] : Executing command > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[info] [2025-10-10T05:17:54.185Z] : > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[debug] [2025-10-10T05:18:40.375Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T05:19:50.752Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 05:19:49 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T05:19:50.757Z] : 
+[info] [2025-10-10T05:19:50.757Z] : Executing postdeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T05:19:50.758Z] : Executing command > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T05:19:50.758Z] : > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T05:19:57.660Z] : 
+[info] [2025-10-10T05:19:57.661Z] : Executing predeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T05:19:57.662Z] : Executing command > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[info] [2025-10-10T05:19:57.662Z] : > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[debug] [2025-10-10T05:20:59.085Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T05:21:26.666Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 05:21:25 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T05:21:26.670Z] : 
+[info] [2025-10-10T05:21:26.671Z] : Executing postdeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T05:21:26.671Z] : Executing command > node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client
+[info] [2025-10-10T05:21:26.672Z] : > node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client
+[info] [2025-10-10T05:21:27.693Z] : 
+[info] [2025-10-10T05:21:27.695Z] : i AppSail(AppSail): URL => https://appsail-50034491410.development.catalystappsail.in
+[info] [2025-10-10T05:21:27.696Z] : √ AppSail(AppSail): deploy successful
+[info] [2025-10-10T05:21:27.697Z] : 
+[info] [2025-10-10T05:21:27.698Z] : i AppSail(AppSail1): URL => https://appsail1-50034491410.development.catalystappsail.in
+[info] [2025-10-10T05:21:27.699Z] : √ AppSail(AppSail1): deploy successful
+[info] [2025-10-10T05:21:27.700Z] : 
+[info] [2025-10-10T05:21:27.700Z] : √ Catalyst deploy complete!
+[debug] [2025-10-10T05:21:27.701Z] : NO ERRORS REGISTERED
+[debug] [2025-10-10T05:21:27.702Z] : EXEC ENDED with event: deploy, message: success
+[debug] [2025-10-10T05:21:27.702Z] : TOTAL DURATION OF COMMAND EXEC : 214022
+[debug] [2025-10-10T05:21:28.043Z] : >>>> HTTP REQUEST : POST https://api.catalyst.zoho.in/baas/v1/cli/logs 
+<request body omitted>
+
+[debug] [2025-10-10T05:22:23.229Z] : <<<< HTTP RESPONSE : 400
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 05:22:22 GMT","content-type":"application/json;charset=ISO-8859-1","content-length":"142","connection":"keep-alive","x-content-type-options":"nosniff","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T05:22:23.230Z] : Response Body : {"status":"failure","data":{"error_code":"MORE_THAN_MAX_LENGTH","message":"Please check if the length of the input is in the correct range"}}
+
+[debug] [2025-10-10T05:22:23.233Z] : Unable to send debug log to server: HTTP Error: 400, Please check if the length of the input is in the correct range
+[debug] [2025-10-10T05:23:25.748Z] : 
+[debug] [2025-10-10T05:23:25.750Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T05:23:25.751Z] : Command:      C:\Program Files\nodejs\node.exe C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\bin\catalyst.js deploy
+[debug] [2025-10-10T05:23:25.752Z] : CLI Version:  1.21.0
+[debug] [2025-10-10T05:23:25.753Z] : Platform:     win32
+[debug] [2025-10-10T05:23:25.753Z] : Node Version: v22.19.0
+[debug] [2025-10-10T05:23:25.753Z] : Time:         Fri Oct 10 2025 10:53:25 GMT+0530 (India Standard Time)
+[debug] [2025-10-10T05:23:25.753Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T05:23:25.753Z] : 
+[debug] [2025-10-10T05:23:26.272Z] : > authorizing via signed-in user option
+[debug] [2025-10-10T05:23:26.273Z] : > command requires scopes: ["ZohoCatalyst.projects.ALL","ZohoCatalyst.functions.ALL","ZohoCatalyst.webapp.ALL","ZohoCatalyst.appsail.Update"]
+[debug] [2025-10-10T05:23:26.304Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778 
+
+[debug] [2025-10-10T05:23:26.981Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 05:23:25 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T05:23:26.986Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/environment 
+
+[debug] [2025-10-10T05:23:27.350Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 05:23:25 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T05:23:27.374Z] : 
+[info] [2025-10-10T05:23:27.375Z] : Executing predeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T05:23:27.375Z] : Executing command > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[info] [2025-10-10T05:23:27.376Z] : > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[debug] [2025-10-10T05:23:38.165Z] : CatalystError: The script exited with code greater than 0 or an error
+    at executeCommand (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\execute-script.js:60:15)
+    at executeHook (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\deploy\features\appsail\index.js:40:41)
+    at C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\deploy\features\appsail\index.js:190:17
+    at Generator.next (<anonymous>)
+    at fulfilled (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\deploy\features\appsail\index.js:5:58) {
+  status: 500,
+  exit: 1,
+  original: Error: {"status":3221225786,"signal":null,"output":[null,null,null],"pid":7880,"stdout":null,"stderr":null,"error":null}
+      at executeCommand (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\execute-script.js:62:23)
+      at executeHook (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\deploy\features\appsail\index.js:40:41)
+      at C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\deploy\features\appsail\index.js:190:17
+      at Generator.next (<anonymous>)
+      at fulfilled (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\deploy\features\appsail\index.js:5:58),
+  context: undefined,
+  errorId: 'EXEC-SCRIPT-4',
+  arg: [
+    '\x1B[1mpredeploy\x1B[22m',
+    '\x1B[3m\x1B[31m{\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m  "status": 3221225786,\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m  "signal": null,\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m  "output": [\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m    null,\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m    null,\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m    null\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m  ],\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m  "pid": 7880,\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m  "stdout": null,\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m  "stderr": null,\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m  "error": null\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m}\x1B[39m\x1B[23m'
+  ],
+  skipHelp: false,
+  fileName: 'C:\\Users\\arthu\\AppData\\Roaming\\npm\\node_modules\\zcatalyst-cli\\lib\\execute-script'
+}
+[info] [2025-10-10T05:23:38.166Z] : 
+[info] [2025-10-10T05:23:38.166Z] : Executing predeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T05:23:38.166Z] : Executing command > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[info] [2025-10-10T05:23:38.167Z] : > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[debug] [2025-10-10T05:24:17.279Z] : CatalystError: The script exited with code greater than 0 or an error
+    at executeCommand (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\execute-script.js:60:15)
+    at executeHook (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\deploy\features\appsail\index.js:40:41)
+    at C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\deploy\features\appsail\index.js:190:17
+    at Generator.next (<anonymous>)
+    at fulfilled (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\deploy\features\appsail\index.js:5:58) {
+  status: 500,
+  exit: 1,
+  original: Error: {"status":1,"signal":null,"output":[null,null,null],"pid":8380,"stdout":null,"stderr":null,"error":{"code":"ENOENT","errno":"ENOENT","syscall":"spawnSync cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/","path":"cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/","spawnargs":[]}}
+      at executeCommand (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\execute-script.js:62:23)
+      at executeHook (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\deploy\features\appsail\index.js:40:41)
+      at C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\deploy\features\appsail\index.js:190:17
+      at Generator.next (<anonymous>)
+      at fulfilled (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\deploy\features\appsail\index.js:5:58),
+  context: undefined,
+  errorId: 'EXEC-SCRIPT-4',
+  arg: [
+    '\x1B[1mpredeploy\x1B[22m',
+    '\x1B[3m\x1B[31m{\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m  "status": 1,\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m  "signal": null,\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m  "output": [\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m    null,\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m    null,\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m    null\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m  ],\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m  "pid": 8380,\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m  "stdout": null,\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m  "stderr": null,\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m  "error": {\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m    "code": "ENOENT",\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m    "errno": "ENOENT",\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m    "syscall": "spawnSync cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/",\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m    "path": "cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/",\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m    "spawnargs": []\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m  }\x1B[39m\x1B[23m\n' +
+      '\x1B[3m\x1B[31m}\x1B[39m\x1B[23m'
+  ],
+  skipHelp: false,
+  fileName: 'C:\\Users\\arthu\\AppData\\Roaming\\npm\\node_modules\\zcatalyst-cli\\lib\\execute-script'
+}
+[warn] [2025-10-10T05:24:17.281Z] : ‼ Deploy of AppSail [AppSail] was unsuccessful since The script exited with code greater than 0 or an error
+[warn] [2025-10-10T05:24:17.282Z] : ‼ Deploy of AppSail [AppSail1] was unsuccessful since The script exited with code greater than 0 or an error
+[info] [2025-10-10T05:24:17.283Z] : 
+[error] [2025-10-10T05:24:17.284Z] : × appsail: deploy skipped
+[info] [2025-10-10T05:24:17.285Z] : 
+[error] [2025-10-10T05:24:17.286Z] : × No components deployed!
+[info] [2025-10-10T05:24:17.317Z] : 
+[error] [2025-10-10T05:24:17.319Z] : × Error: The script predeploy exited with the exit code greater than 0 or with an error.
+[debug] [2025-10-10T05:24:17.319Z] : Error Stack: CatalystError: The script exited with code greater than 0 or an error
+    at executeCommand (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\execute-script.js:60:15)
+    at executeHook (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\deploy\features\appsail\index.js:40:41)
+    at C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\deploy\features\appsail\index.js:190:17
+    at Generator.next (<anonymous>)
+    at fulfilled (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\deploy\features\appsail\index.js:5:58)
+[debug] [2025-10-10T05:24:17.319Z] : Original Error: Error: {"status":3221225786,"signal":null,"output":[null,null,null],"pid":7880,"stdout":null,"stderr":null,"error":null}
+    at executeCommand (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\execute-script.js:62:23)
+    at executeHook (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\deploy\features\appsail\index.js:40:41)
+    at C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\deploy\features\appsail\index.js:190:17
+    at Generator.next (<anonymous>)
+    at fulfilled (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\deploy\features\appsail\index.js:5:58)
+[debug] [2025-10-10T05:24:17.320Z] : Error Status: 500
+[info] [2025-10-10T05:24:17.320Z] : 
+[error] [2025-10-10T05:24:17.322Z] : Execution Info: 
+{
+  "status": 3221225786,
+  "signal": null,
+  "output": [
+    null,
+    null,
+    null
+  ],
+  "pid": 7880,
+  "stdout": null,
+  "stderr": null,
+  "error": null
+}
+[info] [2025-10-10T05:24:17.323Z] : 
+[error] [2025-10-10T05:24:17.324Z] : REF: https://www.zoho.com/catalyst/help/scripts.html#Run
+[debug] [2025-10-10T05:24:17.325Z] : EXEC ENDED with event: deploy, message: success
+[debug] [2025-10-10T05:24:17.325Z] : TOTAL DURATION OF COMMAND EXEC : 51037
+[debug] [2025-10-10T05:24:17.740Z] : >>>> HTTP REQUEST : POST https://api.catalyst.zoho.in/baas/v1/cli/logs 
+<request body omitted>
+
+[debug] [2025-10-10T05:24:22.282Z] : 
+[debug] [2025-10-10T05:24:22.285Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T05:24:22.286Z] : Command:      C:\Program Files\nodejs\node.exe C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\bin\catalyst.js deploy
+[debug] [2025-10-10T05:24:22.287Z] : CLI Version:  1.21.0
+[debug] [2025-10-10T05:24:22.287Z] : Platform:     win32
+[debug] [2025-10-10T05:24:22.288Z] : Node Version: v22.19.0
+[debug] [2025-10-10T05:24:22.288Z] : Time:         Fri Oct 10 2025 10:54:22 GMT+0530 (India Standard Time)
+[debug] [2025-10-10T05:24:22.288Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T05:24:22.288Z] : 
+[debug] [2025-10-10T05:24:22.742Z] : > authorizing via signed-in user option
+[debug] [2025-10-10T05:24:22.744Z] : > command requires scopes: ["ZohoCatalyst.projects.ALL","ZohoCatalyst.functions.ALL","ZohoCatalyst.webapp.ALL","ZohoCatalyst.appsail.Update"]
+[debug] [2025-10-10T05:24:22.765Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778 
+
+[debug] [2025-10-10T05:24:23.049Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 05:24:21 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T05:24:23.054Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/environment 
+
+[debug] [2025-10-10T05:24:23.141Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 05:24:21 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T05:24:23.161Z] : 
+[info] [2025-10-10T05:24:23.162Z] : Executing predeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T05:24:23.162Z] : Executing command > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[info] [2025-10-10T05:24:23.163Z] : > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[debug] [2025-10-10T05:25:02.081Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T05:26:28.354Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 05:26:27 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T05:26:28.361Z] : 
+[info] [2025-10-10T05:26:28.362Z] : Executing postdeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T05:26:28.362Z] : Executing command > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T05:26:28.363Z] : > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T05:26:35.253Z] : 
+[info] [2025-10-10T05:26:35.254Z] : Executing predeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T05:26:35.254Z] : Executing command > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[info] [2025-10-10T05:26:35.255Z] : > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[debug] [2025-10-10T05:27:48.234Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[warn] [2025-10-10T05:27:59.373Z] : ‼ ENOTFOUND has occured while communicating remote server. Kindly be patient while the cli retries this request.
+[debug] [2025-10-10T05:27:59.373Z] : API Error while firing request : getaddrinfo ENOTFOUND api.catalyst.zoho.in
+
+[debug] [2025-10-10T05:27:59.373Z] : >>>> RETRYING
+
+[debug] [2025-10-10T05:29:09.842Z] : CatalystError: API Error: socket hang up
+    at API.<anonymous> (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\internal\api.js:229:32)
+    at Generator.next (<anonymous>)
+    at C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\internal\api.js:31:71
+    at new Promise (<anonymous>)
+    at __awaiter (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\internal\api.js:27:12)
+    at Request._callback (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\internal\api.js:209:67)
+    at self.callback (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\node_modules\request\request.js:185:22)
+    at Request.emit (node:events:519:28)
+    at Request.onRequestError (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\node_modules\request\request.js:877:8)
+    at ClientRequest.emit (node:events:519:28) {
+  status: 500,
+  exit: 2,
+  original: Error: socket hang up
+      at TLSSocket.socketOnEnd (node:_http_client:542:25)
+      at TLSSocket.emit (node:events:531:35)
+      at endReadableNT (node:internal/streams/readable:1698:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'ECONNRESET'
+  },
+  context: undefined,
+  errorId: undefined,
+  arg: undefined,
+  skipHelp: false,
+  fileName: 'C:\\Users\\arthu\\AppData\\Roaming\\npm\\node_modules\\zcatalyst-cli\\lib\\internal\\api'
+}
+[warn] [2025-10-10T05:29:09.843Z] : ‼ Deploy of AppSail [AppSail1] was unsuccessful since API Error: socket hang up
+[info] [2025-10-10T05:29:09.845Z] : 
+[info] [2025-10-10T05:29:09.847Z] : i AppSail(AppSail): URL => https://appsail-50034491410.development.catalystappsail.in
+[info] [2025-10-10T05:29:09.848Z] : √ AppSail(AppSail): deploy successful
+[info] [2025-10-10T05:29:09.849Z] : 
+[info] [2025-10-10T05:29:09.849Z] : √ Catalyst deploy complete!
+[error] [2025-10-10T05:29:09.854Z] : × API Error: socket hang up
+[debug] [2025-10-10T05:29:09.854Z] : Error Stack: CatalystError: API Error: socket hang up
+    at API.<anonymous> (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\internal\api.js:229:32)
+    at Generator.next (<anonymous>)
+    at C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\internal\api.js:31:71
+    at new Promise (<anonymous>)
+    at __awaiter (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\internal\api.js:27:12)
+    at Request._callback (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\internal\api.js:209:67)
+    at self.callback (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\node_modules\request\request.js:185:22)
+    at Request.emit (node:events:519:28)
+    at Request.onRequestError (C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\node_modules\request\request.js:877:8)
+    at ClientRequest.emit (node:events:519:28)
+[debug] [2025-10-10T05:29:09.855Z] : Original Error: Error: socket hang up
+    at TLSSocket.socketOnEnd (node:_http_client:542:25)
+    at TLSSocket.emit (node:events:531:35)
+    at endReadableNT (node:internal/streams/readable:1698:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[debug] [2025-10-10T05:29:09.855Z] : Error Status: 500
+[info] [2025-10-10T05:29:09.855Z] : Kindly contact Catalyst support [support@zohocatalyst.com] if you need any further assistance
+[debug] [2025-10-10T05:29:09.856Z] : EXEC ENDED with event: deploy, message: success
+[debug] [2025-10-10T05:29:09.856Z] : TOTAL DURATION OF COMMAND EXEC : 287129
+[debug] [2025-10-10T05:29:10.166Z] : >>>> HTTP REQUEST : POST https://api.catalyst.zoho.in/baas/v1/cli/logs 
+<request body omitted>
+
+[debug] [2025-10-10T05:29:54.393Z] : 
+[debug] [2025-10-10T05:29:54.395Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T05:29:54.395Z] : Command:      C:\Program Files\nodejs\node.exe C:\Users\arthu\AppData\Roaming\npm\node_modules\zcatalyst-cli\lib\bin\catalyst.js deploy
+[debug] [2025-10-10T05:29:54.396Z] : CLI Version:  1.21.0
+[debug] [2025-10-10T05:29:54.396Z] : Platform:     win32
+[debug] [2025-10-10T05:29:54.396Z] : Node Version: v22.19.0
+[debug] [2025-10-10T05:29:54.396Z] : Time:         Fri Oct 10 2025 10:59:54 GMT+0530 (India Standard Time)
+[debug] [2025-10-10T05:29:54.396Z] : ----------------------------------------------------------------------
+[debug] [2025-10-10T05:29:54.396Z] : 
+[debug] [2025-10-10T05:29:54.802Z] : > authorizing via signed-in user option
+[debug] [2025-10-10T05:29:54.803Z] : > command requires scopes: ["ZohoCatalyst.projects.ALL","ZohoCatalyst.functions.ALL","ZohoCatalyst.webapp.ALL","ZohoCatalyst.appsail.Update"]
+[debug] [2025-10-10T05:29:54.822Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778 
+
+[debug] [2025-10-10T05:29:55.097Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 05:29:53 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T05:29:55.103Z] : >>>> HTTP REQUEST : GET https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/environment 
+
+[debug] [2025-10-10T05:29:55.175Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 05:29:53 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T05:29:55.206Z] : 
+[info] [2025-10-10T05:29:55.207Z] : Executing predeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T05:29:55.208Z] : Executing command > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[info] [2025-10-10T05:29:55.208Z] : > node ./scripts/filesHelper.js -c ./server/ ./build/ && cd build && npm install --production --no-package-lock --loglevel=error
+[debug] [2025-10-10T05:31:28.779Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T05:32:41.705Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 05:32:40 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T05:32:41.717Z] : 
+[info] [2025-10-10T05:32:41.718Z] : Executing postdeploy script in D:\AccessMate\BackendService
+[debug] [2025-10-10T05:32:41.718Z] : Executing command > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T05:32:41.719Z] : > node ./scripts/filesHelper.js -d ./build
+[info] [2025-10-10T05:32:53.750Z] : 
+[info] [2025-10-10T05:32:53.750Z] : Executing predeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T05:32:53.751Z] : Executing command > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[info] [2025-10-10T05:32:53.752Z] : > cd client && npm install && npm run build && cd .. && node ./scripts/filesHelper.js -c ./server/ ./build/server/ && node ./scripts/filesHelper.js -c ./client/build/ ./build/client/
+[debug] [2025-10-10T05:34:26.847Z] : >>>> HTTP REQUEST : PUT https://api.catalyst.zoho.in/baas/v1/project/23407000000014778/appsail/upsert 
+
+[debug] [2025-10-10T05:34:32.753Z] : <<<< HTTP RESPONSE : 200
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 05:34:31 GMT","content-type":"application/vnd.catalyst.v2+json","transfer-encoding":"chunked","connection":"keep-alive","x-content-type-options":"nosniff","cache-control":"private,no-cache,no-store,max-age=0,must-revalidate","pragma":"no-cache","expires":"Thu, 01 Jan 1970 00:00:00 GMT","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[info] [2025-10-10T05:34:32.756Z] : 
+[info] [2025-10-10T05:34:32.756Z] : Executing postdeploy script in D:\AccessMate\FrontendService
+[debug] [2025-10-10T05:34:32.757Z] : Executing command > node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client
+[info] [2025-10-10T05:34:32.757Z] : > node ./scripts/filesHelper.js -d ./build/server && node ./scripts/filesHelper.js -d ./build/client
+[info] [2025-10-10T05:34:33.939Z] : 
+[info] [2025-10-10T05:34:33.940Z] : i AppSail(AppSail): URL => https://appsail-50034491410.development.catalystappsail.in
+[info] [2025-10-10T05:34:33.941Z] : √ AppSail(AppSail): deploy successful
+[info] [2025-10-10T05:34:33.942Z] : 
+[info] [2025-10-10T05:34:33.943Z] : i AppSail(AppSail1): URL => https://appsail1-50034491410.development.catalystappsail.in
+[info] [2025-10-10T05:34:33.944Z] : √ AppSail(AppSail1): deploy successful
+[info] [2025-10-10T05:34:33.945Z] : 
+[info] [2025-10-10T05:34:33.946Z] : √ Catalyst deploy complete!
+[debug] [2025-10-10T05:34:33.947Z] : NO ERRORS REGISTERED
+[debug] [2025-10-10T05:34:33.947Z] : EXEC ENDED with event: deploy, message: success
+[debug] [2025-10-10T05:34:33.947Z] : TOTAL DURATION OF COMMAND EXEC : 279162
+[debug] [2025-10-10T05:34:34.381Z] : >>>> HTTP REQUEST : POST https://api.catalyst.zoho.in/baas/v1/cli/logs 
+<request body omitted>
+
+[debug] [2025-10-10T05:35:07.938Z] : <<<< HTTP RESPONSE : 400
+Response Headers: {"server":"ZGS","date":"Fri, 10 Oct 2025 05:35:06 GMT","content-type":"application/json;charset=ISO-8859-1","content-length":"142","connection":"keep-alive","x-content-type-options":"nosniff","x-frame-options":"DENY","strict-transport-security":"max-age=64072000; includeSubDomains; preload"}
+
+[debug] [2025-10-10T05:35:07.938Z] : Response Body : {"status":"failure","data":{"error_code":"MORE_THAN_MAX_LENGTH","message":"Please check if the length of the input is in the correct range"}}
+
+[debug] [2025-10-10T05:35:07.940Z] : Unable to send debug log to server: HTTP Error: 400, Please check if the length of the input is in the correct range

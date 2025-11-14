@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AccessMate CORS Test</title>
+</head>
+<body>
+    <h1>AccessMate Catalyst Functions CORS Test</h1>
+    <button onclick="testSearchFunction()">Test Search Function</button>
+    <button onclick="testSiteFetcher()">Test Site Fetcher</button>
+    <div id="results"></div>
+
+    <script>
+        async function testSearchFunction() {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = 'Testing search function...';
+            
+            try {
+                const response = await fetch('https://accessmate-60052043382.development.catalystserverless.in/server/search-api/execute', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        query: 'test',
+                        maxResults: 1
+                    })
+                });
+                
+                const data = await response.json();
+                resultsDiv.innerHTML = '<h3>Search Function Test:</h3><pre>' + JSON.stringify(data, null, 2) + '</pre>';
+            } catch (error) {
+                resultsDiv.innerHTML = '<h3>Search Function Error:</h3><pre>' + error.message + '</pre>';
+            }
+        }
+        
+        async function testSiteFetcher() {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = 'Testing site fetcher function...';
+            
+            try {
+                const response = await fetch('https://accessmate-60052043382.development.catalystserverless.in/server/site-fetcher/execute', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        url: 'https://example.com',
+                        includeImages: false,
+                        maxLength: 1000
+                    })
+                });
+                
+                const data = await response.json();
+                resultsDiv.innerHTML = '<h3>Site Fetcher Test:</h3><pre>' + JSON.stringify(data, null, 2) + '</pre>';
+            } catch (error) {
+                resultsDiv.innerHTML = '<h3>Site Fetcher Error:</h3><pre>' + error.message + '</pre>';
+            }
+        }
+    </script>
+</body>
+</html>
